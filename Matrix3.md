@@ -15,16 +15,16 @@
 **Brief**: Representation of 3x3 matrices  
 **Details**: The matrix is stored in memory as an aggregation of three Vector3 rows : x, y, z.
 
-         Access a component of the matrix using the following syntax : m.i.j where
-         both i and j e be equal to x, y or z. eg m.x.x or m.y.z
+Access a component of the matrix using the following syntax : m.i.j where
+both i and j e be equal to x, y or z. eg m.x.x or m.y.z
 
-         Matrix3 class extends vector space operations from Vector3 and provide other
-         matrix related algebraical operations.
+Matrix3 class extends vector space operations from Vector3 and provide other
+matrix related algebraical operations.
 
-         Matrix3 class is designed to provide fast inversion, product and determinant
-         computation.
+Matrix3 class is designed to provide fast inversion, product and determinant
+computation.
 
-         It provides many generators and especially for rotation matrices.  
+It provides many generators and especially for rotation matrices.  
 **Author**: samiBendou sbdh75@gmail.com  
 
 * [Matrix3](#Matrix3)
@@ -199,7 +199,7 @@
 **Returns**: [<code>Matrix3</code>](#Matrix3) - value of the matrix product  
 **Brief**: tensor product of a vector against itself  
 **Details**: tensor product is the matrix obtained from two vectors
-         such that mij = ui * vj  
+such that mij = ui * vj  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -396,7 +396,7 @@
 **Returns**: [<code>Matrix3</code>](#Matrix3) - value of the matrix product  
 **Brief**: tensor product of a vector against itself  
 **Details**: tensor product is the matrix obtained from two vectors
-         such that mij = ui * vj  
+such that mij = ui * vj  
 
 | Param | Type | Description |
 | --- | --- | --- |
