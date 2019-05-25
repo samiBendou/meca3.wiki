@@ -66,6 +66,3 @@ let m = Matrix3.ones; // m = matrix filled with ones
 let u = Vector3.ey; // u = (0, 1, 0)
 console.log(m.map(u).toString()) // outputs (1, 1, 1)
 ```
-
-### Additional informations
-**Copyright** © 2019 Sami Dahoux [Github](https://github.com/samiBendou/), All Rights Reserved
