@@ -20,8 +20,7 @@ The module is divided in sub-modules. Each of theses contains a class with the s
 
 The package has an object oriented structure as follows :
 
-<div style="width: 640px; height: 480px; margin: 10px; position: relative;"><iframe allowfullscreen frameborder="0" style="width:640px; height:480px" src="https://www.lucidchart.com/documents/embeddedchart/fc7489c5-a25e-426f-a0d8-7b27be15a3a5" id="I4rkZdr35ET~"></iframe></div>
-
+https://www.lucidchart.com/documents/view/fc7489c5-a25e-426f-a0d8-7b27be15a3a5
 ![Class Diagram](https://github.com/samiBendou/meca3/blob/master/classdiagram.png?raw=true)
 
 **Notes :** 
