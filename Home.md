@@ -4,7 +4,7 @@ Welcome to the meca3 wiki. Here is contained the full documentation of the modul
 
 ### Getting Started
 
-#### Basic concepts
+#### Basic conceptsSssssdd
 
 meca3 library is designed to :
 - Represent a _vector_ and a _point_ in 3D space
