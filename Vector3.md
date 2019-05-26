@@ -13,7 +13,7 @@
 **Kind**: global class  
 **Date**: 09/05/2019  
 **Brief**: Representation of 3D vectors  
-**Details**: TEST The 3D vectors are stored by components using cartesian coordinates (x, y, z).
+**Details**: The 3D vectors are stored by components using cartesian coordinates (x, y, z).
 
 Vector3 class allows to perform vector space operations between vectors (u + v, s * u).
 Operations are performed using a object-syntax eg. u.add(v), they e be chained eg. u.add(v).mul(s).
