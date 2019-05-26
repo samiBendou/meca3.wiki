@@ -23,8 +23,8 @@ positions
 
 Trajectory class allows to compute the duration and time along the trajectory
 
-You have to provide a time step for the trajectory in order to compute speed and acceleration.
-The time step e be variable but if so you have to precise the value of each time step in an array.  
+You have to provide a time dt for the trajectory in order to compute speed and acceleration.
+The time dt e be variable but if so you have to precise the value of each time dt in an array.  
 **Author**: samiBendou sbdh75@gmail.com  
 **Properties**
 
@@ -47,8 +47,7 @@ The time step e be variable but if so you have to precise the value of each time
         * [.add(pair, step)](#Trajectory+add) ⇒ [<code>Trajectory</code>](#Trajectory)
         * [.clear()](#Trajectory+clear) ⇒ [<code>Trajectory</code>](#Trajectory)
     * _static_
-        * [.cstStep(pairs, step)](#Trajectory.cstStep) ⇒ [<code>Trajectory</code>](#Trajectory)
-        * [.cstOrigin(vectors, origin, step)](#Trajectory.cstOrigin) ⇒ [<code>Trajectory</code>](#Trajectory)
+        * [.discrete(vectors, step, origin)](#Trajectory.discrete) ⇒ [<code>Trajectory</code>](#Trajectory)
 
 <a name="Trajectory+at"></a>
 
@@ -118,39 +117,27 @@ The real index is the curvilinear abscissa.
 **Returns**: [<code>Trajectory</code>](#Trajectory) - reference to this  
 **Brief**: Clears the trajectory  
 **Details**: Removes all pairs at steps  
-<a name="Trajectory.cstStep"></a>
+<a name="Trajectory.discrete"></a>
 
-### Trajectory.cstStep(pairs, step) ⇒ [<code>Trajectory</code>](#Trajectory)
+### Trajectory.discrete(vectors, step, origin) ⇒ [<code>Trajectory</code>](#Trajectory)
 **Kind**: static method of [<code>Trajectory</code>](#Trajectory)  
 **Returns**: [<code>Trajectory</code>](#Trajectory) - newly created trajectory  
-**Brief**: Constant step trajectory  
+**Brief**: Constant origin trajectory from array of position vectors  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| pairs | <code>Array</code> | array storing position of the object as a PointPair |
-| step | <code>number</code> | time step between each position |
-
-<a name="Trajectory.cstOrigin"></a>
-
-### Trajectory.cstOrigin(vectors, origin, step) ⇒ [<code>Trajectory</code>](#Trajectory)
-**Kind**: static method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: [<code>Trajectory</code>](#Trajectory) - newly created trajectory  
-**Brief**: Constant origin trajectory  
-**Details**: The trajectory can also have a constant time step  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| vectors | <code>Array</code> | storing position of the object as a Vector3 |
-| origin | <code>Vector3</code> | origin to use all along the trajectory |
-| step | <code>Array</code> \| <code>number</code> | time step between each position |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| vectors | <code>Array</code> |  | storing position of the object as a Vector3 |
+| step | <code>Array</code> \| <code>number</code> | <code>1</code> | time step between each position |
+| origin | <code>Vector3</code> |  | origin to use all along the trajectory |
 
 <a name="Trajectory"></a>
 
 ## Trajectory
 **Kind**: global class  
 **Brief**: Construct a trajectory with given  
+**Details**: If the specified dt is a number then the trajectory is constructed with a constant dt  
 **Params**: <code>Array</code> pairs Array storing position of the object as a PointPair  
-**Params**: <code>Array</code> steps Array storing the time step between each position  
+**Params**: <code>Array\|number</code> dt array storing the time step between each position  
 
 * [Trajectory](#Trajectory)
     * _instance_
@@ -161,8 +148,7 @@ The real index is the curvilinear abscissa.
         * [.add(pair, step)](#Trajectory+add) ⇒ [<code>Trajectory</code>](#Trajectory)
         * [.clear()](#Trajectory+clear) ⇒ [<code>Trajectory</code>](#Trajectory)
     * _static_
-        * [.cstStep(pairs, step)](#Trajectory.cstStep) ⇒ [<code>Trajectory</code>](#Trajectory)
-        * [.cstOrigin(vectors, origin, step)](#Trajectory.cstOrigin) ⇒ [<code>Trajectory</code>](#Trajectory)
+        * [.discrete(vectors, step, origin)](#Trajectory.discrete) ⇒ [<code>Trajectory</code>](#Trajectory)
 
 <a name="Trajectory+at"></a>
 
@@ -232,29 +218,16 @@ The real index is the curvilinear abscissa.
 **Returns**: [<code>Trajectory</code>](#Trajectory) - reference to this  
 **Brief**: Clears the trajectory  
 **Details**: Removes all pairs at steps  
-<a name="Trajectory.cstStep"></a>
+<a name="Trajectory.discrete"></a>
 
-### Trajectory.cstStep(pairs, step) ⇒ [<code>Trajectory</code>](#Trajectory)
+### Trajectory.discrete(vectors, step, origin) ⇒ [<code>Trajectory</code>](#Trajectory)
 **Kind**: static method of [<code>Trajectory</code>](#Trajectory)  
 **Returns**: [<code>Trajectory</code>](#Trajectory) - newly created trajectory  
-**Brief**: Constant step trajectory  
+**Brief**: Constant origin trajectory from array of position vectors  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| pairs | <code>Array</code> | array storing position of the object as a PointPair |
-| step | <code>number</code> | time step between each position |
-
-<a name="Trajectory.cstOrigin"></a>
-
-### Trajectory.cstOrigin(vectors, origin, step) ⇒ [<code>Trajectory</code>](#Trajectory)
-**Kind**: static method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: [<code>Trajectory</code>](#Trajectory) - newly created trajectory  
-**Brief**: Constant origin trajectory  
-**Details**: The trajectory can also have a constant time step  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| vectors | <code>Array</code> | storing position of the object as a Vector3 |
-| origin | <code>Vector3</code> | origin to use all along the trajectory |
-| step | <code>Array</code> \| <code>number</code> | time step between each position |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| vectors | <code>Array</code> |  | storing position of the object as a Vector3 |
+| step | <code>Array</code> \| <code>number</code> | <code>1</code> | time step between each position |
+| origin | <code>Vector3</code> |  | origin to use all along the trajectory |
 

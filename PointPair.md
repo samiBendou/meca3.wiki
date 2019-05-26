@@ -1,233 +1,219 @@
 ## Classes
 
 <dl>
-<dt><a href="#Trajectory">Trajectory</a></dt>
+<dt><a href="#PointPair">PointPair</a></dt>
 <dd></dd>
-<dt><a href="#Trajectory">Trajectory</a></dt>
+<dt><a href="#PointPair">PointPair</a></dt>
 <dd></dd>
 </dl>
 
-<a name="Trajectory"></a>
+<a name="PointPair"></a>
 
-## Trajectory
+## PointPair
 **Kind**: global class  
 **Date**: 09/05/2019  
-**Brief**: Represents the trajectory of a point pair  
-**Details**: The trajectory is stored into memory as an array of PointPair representing the successive positions
-of a mobile over time. The value of the array must be chronological ordered.
+**Brief**: Represents a couple of points  
+**Details**: A PointPair can be represented as a pair of points, the observer and the mobile.
+Each point is represented by a Vector3.
 
-Each value of the array denotes the position of both the mobile and the observer at a given time.
+The origin object is the absolute position of the observer of the trajectory.
+The vector object is the absolute position of the mobile of the trajectory.
 
-Trajectory class is designed to perform continuous representation of a trajectory from a discrete set of
-positions
+PointPair class is designed to perform geometrical transformation on the segment joining the two points.
 
-Trajectory class allows to compute the duration and time along the trajectory
-
-You have to provide a time dt for the trajectory in order to compute speed and acceleration.
-The time dt e be variable but if so you have to precise the value of each time dt in an array.  
+PointPair class allows to manipulate relative coordinates of the mobile using the .relative property.  
 **Author**: samiBendou sbdh75@gmail.com  
 **Properties**
 
 | Name | Type | Description |
 | --- | --- | --- |
-| first | <code>PointPair</code> | initial position in trajectory |
-| last | <code>PointPair</code> | last position in trajectory |
-| nexto | <code>PointPair</code> | position next to last in trajectory |
-| length | <code>number</code> | total length of the trajectory |
-| origins | <code>Array</code> | array containing all the origins of the positions in trajectory |
-| absolute | <code>Array</code> | array containing all the absolute position of the positions in trajectory |
+| relative | <code>Vector3</code> | relative coordinates of the mobile |
+| length | <code>number</code> | distance between the two points. When the length is changed, only the mobile position is changed. |
 
 
-* [Trajectory](#Trajectory)
+* [PointPair](#PointPair)
+    * [new PointPair(vector, origin)](#new_PointPair_new)
     * _instance_
-        * [.at(s)](#Trajectory+at) ⇒ <code>PointPair</code>
-        * [.t(s)](#Trajectory+t) ⇒ <code>number</code>
-        * [.duration(i)](#Trajectory+duration) ⇒ <code>number</code>
-        * [.get(i)](#Trajectory+get) ⇒ <code>PointPair</code>
-        * [.add(pair, step)](#Trajectory+add) ⇒ [<code>Trajectory</code>](#Trajectory)
-        * [.clear()](#Trajectory+clear) ⇒ [<code>Trajectory</code>](#Trajectory)
+        * [.translate(vector)](#PointPair+translate) ⇒ [<code>PointPair</code>](#PointPair)
+        * [.homothetic(scalar)](#PointPair+homothetic) ⇒ [<code>PointPair</code>](#PointPair)
+        * [.transform(matrix)](#PointPair+transform) ⇒ [<code>PointPair</code>](#PointPair)
+        * [.affine(matrix, vector)](#PointPair+affine) ⇒ [<code>PointPair</code>](#PointPair)
     * _static_
-        * [.discrete(vectors, step, origin)](#Trajectory.discrete) ⇒ [<code>Trajectory</code>](#Trajectory)
+        * [.zeros(u)](#PointPair.zeros) ⇒ [<code>PointPair</code>](#PointPair)
+        * [.vect(u)](#PointPair.vect) ⇒ [<code>PointPair</code>](#PointPair)
 
-<a name="Trajectory+at"></a>
+<a name="new_PointPair_new"></a>
 
-### trajectory.at(s) ⇒ <code>PointPair</code>
-**Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: <code>PointPair</code> - value of position at parameter s  
-**Brief**: Get position at real index  
-**Details**: The trajectory is made continuous by using linear interpolation between the point pairs in trajectory.
-The real index is the curvilinear abscissa.  
+### new PointPair(vector, origin)
 
 | Param | Type | Description |
 | --- | --- | --- |
-| s | <code>number</code> | curvilinear abscissa, real between 0 and the number of point pairs in trajectory |
+| vector | <code>Vector3</code> | absolute coordinates of the mobile. |
+| origin | <code>Vector3</code> | absolute coordinates the origin point. |
 
-<a name="Trajectory+t"></a>
+<a name="PointPair+translate"></a>
 
-### trajectory.t(s) ⇒ <code>number</code>
-**Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: <code>number</code> - value of duration at parameter s  
-**Brief**: Get duration at real index  
-**Details**: The time is made continuous by using linear interpolation between the steps in trajectory.
-The real index is the curvilinear abscissa.  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| s | <code>number</code> | curvilinear abscissa, real between 0 and the number of point pairs in trajectory |
-
-<a name="Trajectory+duration"></a>
-
-### trajectory.duration(i) ⇒ <code>number</code>
-**Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: <code>number</code> - value of duration at index i  
-**Brief**: Get duration at integer index  
-**Details**: The duration is the partial sum of the steps  
+### pointPair.translate(vector) ⇒ [<code>PointPair</code>](#PointPair)
+**Kind**: instance method of [<code>PointPair</code>](#PointPair)  
+**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
+**Brief**: Translate a point pair  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| i | <code>number</code> | index of point pair |
+| vector | <code>Vector3</code> | translation vector |
 
-<a name="Trajectory+get"></a>
+<a name="PointPair+homothetic"></a>
 
-### trajectory.get(i) ⇒ <code>PointPair</code>
-**Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: <code>PointPair</code> - position at index i  
-**Brief**: Get position at integer index  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| i | <code>number</code> | index of point pair |
-
-<a name="Trajectory+add"></a>
-
-### trajectory.add(pair, step) ⇒ [<code>Trajectory</code>](#Trajectory)
-**Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: [<code>Trajectory</code>](#Trajectory) - reference to this  
-**Brief**: Add a new point pair to the trajectory  
+### pointPair.homothetic(scalar) ⇒ [<code>PointPair</code>](#PointPair)
+**Kind**: instance method of [<code>PointPair</code>](#PointPair)  
+**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
+**Brief**: Homothetic transformation of the point pair  
+**Details**: a homothetic transformation is a scalar multiplication of the
+of the two points contained in the point pair  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| pair | <code>PointPair</code> | position point pair |
-| step | <code>number</code> \| <code>undefined</code> | time step elapsed between last position |
+| scalar | <code>Vector3</code> | translation vector |
 
-<a name="Trajectory+clear"></a>
+<a name="PointPair+transform"></a>
 
-### trajectory.clear() ⇒ [<code>Trajectory</code>](#Trajectory)
-**Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: [<code>Trajectory</code>](#Trajectory) - reference to this  
-**Brief**: Clears the trajectory  
-**Details**: Removes all pairs at steps  
-<a name="Trajectory.discrete"></a>
+### pointPair.transform(matrix) ⇒ [<code>PointPair</code>](#PointPair)
+**Kind**: instance method of [<code>PointPair</code>](#PointPair)  
+**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
+**Brief**: Matrix transformation of the point pair  
 
-### Trajectory.discrete(vectors, step, origin) ⇒ [<code>Trajectory</code>](#Trajectory)
-**Kind**: static method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: [<code>Trajectory</code>](#Trajectory) - newly created trajectory  
-**Brief**: Constant origin trajectory from array of position vectors  
+| Param | Type | Description |
+| --- | --- | --- |
+| matrix | <code>Matrix3</code> | transformation matrix |
 
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| vectors | <code>Array</code> |  | storing position of the object as a Vector3 |
-| step | <code>Array</code> \| <code>number</code> | <code>1</code> | time step between each position |
-| origin | <code>Vector3</code> |  | origin to use all along the trajectory |
+<a name="PointPair+affine"></a>
 
-<a name="Trajectory"></a>
+### pointPair.affine(matrix, vector) ⇒ [<code>PointPair</code>](#PointPair)
+**Kind**: instance method of [<code>PointPair</code>](#PointPair)  
+**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
+**Brief**: Affine transfoËrmation of the point pair  
 
-## Trajectory
+| Param | Type | Description |
+| --- | --- | --- |
+| matrix | <code>Matrix3</code> | transformation matrix |
+| vector | <code>Matrix3</code> | translation vector |
+
+<a name="PointPair.zeros"></a>
+
+### PointPair.zeros(u) ⇒ [<code>PointPair</code>](#PointPair)
+**Kind**: static method of [<code>PointPair</code>](#PointPair)  
+**Returns**: [<code>PointPair</code>](#PointPair) - newly created point pair  
+**Brief**: point pair of length 0  
+
+| Param | Description |
+| --- | --- |
+| u | absolution position of the point pair |
+
+<a name="PointPair.vect"></a>
+
+### PointPair.vect(u) ⇒ [<code>PointPair</code>](#PointPair)
+**Kind**: static method of [<code>PointPair</code>](#PointPair)  
+**Returns**: [<code>PointPair</code>](#PointPair) - newly created point pair  
+**Brief**: point pair by providing the mobile only  
+**Details**: origin is set to 0. The point pair represents only a vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | <code>Vector3</code> | absolute position of the mobile |
+
+<a name="PointPair"></a>
+
+## PointPair
 **Kind**: global class  
-**Brief**: Construct a trajectory with given  
-**Details**: If the specified dt is a number then the trajectory is constructed with a constant dt  
-**Params**: <code>Array</code> pairs Array storing position of the object as a PointPair  
-**Params**: <code>Array\|number</code> dt array storing the time step between each position  
+**Brief**: Construct a PointPair with given mobile and origin  
 
-* [Trajectory](#Trajectory)
+* [PointPair](#PointPair)
+    * [new PointPair(vector, origin)](#new_PointPair_new)
     * _instance_
-        * [.at(s)](#Trajectory+at) ⇒ <code>PointPair</code>
-        * [.t(s)](#Trajectory+t) ⇒ <code>number</code>
-        * [.duration(i)](#Trajectory+duration) ⇒ <code>number</code>
-        * [.get(i)](#Trajectory+get) ⇒ <code>PointPair</code>
-        * [.add(pair, step)](#Trajectory+add) ⇒ [<code>Trajectory</code>](#Trajectory)
-        * [.clear()](#Trajectory+clear) ⇒ [<code>Trajectory</code>](#Trajectory)
+        * [.translate(vector)](#PointPair+translate) ⇒ [<code>PointPair</code>](#PointPair)
+        * [.homothetic(scalar)](#PointPair+homothetic) ⇒ [<code>PointPair</code>](#PointPair)
+        * [.transform(matrix)](#PointPair+transform) ⇒ [<code>PointPair</code>](#PointPair)
+        * [.affine(matrix, vector)](#PointPair+affine) ⇒ [<code>PointPair</code>](#PointPair)
     * _static_
-        * [.discrete(vectors, step, origin)](#Trajectory.discrete) ⇒ [<code>Trajectory</code>](#Trajectory)
+        * [.zeros(u)](#PointPair.zeros) ⇒ [<code>PointPair</code>](#PointPair)
+        * [.vect(u)](#PointPair.vect) ⇒ [<code>PointPair</code>](#PointPair)
 
-<a name="Trajectory+at"></a>
+<a name="new_PointPair_new"></a>
 
-### trajectory.at(s) ⇒ <code>PointPair</code>
-**Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: <code>PointPair</code> - value of position at parameter s  
-**Brief**: Get position at real index  
-**Details**: The trajectory is made continuous by using linear interpolation between the point pairs in trajectory.
-The real index is the curvilinear abscissa.  
+### new PointPair(vector, origin)
 
 | Param | Type | Description |
 | --- | --- | --- |
-| s | <code>number</code> | curvilinear abscissa, real between 0 and the number of point pairs in trajectory |
+| vector | <code>Vector3</code> | absolute coordinates of the mobile. |
+| origin | <code>Vector3</code> | absolute coordinates the origin point. |
 
-<a name="Trajectory+t"></a>
+<a name="PointPair+translate"></a>
 
-### trajectory.t(s) ⇒ <code>number</code>
-**Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: <code>number</code> - value of duration at parameter s  
-**Brief**: Get duration at real index  
-**Details**: The time is made continuous by using linear interpolation between the steps in trajectory.
-The real index is the curvilinear abscissa.  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| s | <code>number</code> | curvilinear abscissa, real between 0 and the number of point pairs in trajectory |
-
-<a name="Trajectory+duration"></a>
-
-### trajectory.duration(i) ⇒ <code>number</code>
-**Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: <code>number</code> - value of duration at index i  
-**Brief**: Get duration at integer index  
-**Details**: The duration is the partial sum of the steps  
+### pointPair.translate(vector) ⇒ [<code>PointPair</code>](#PointPair)
+**Kind**: instance method of [<code>PointPair</code>](#PointPair)  
+**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
+**Brief**: Translate a point pair  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| i | <code>number</code> | index of point pair |
+| vector | <code>Vector3</code> | translation vector |
 
-<a name="Trajectory+get"></a>
+<a name="PointPair+homothetic"></a>
 
-### trajectory.get(i) ⇒ <code>PointPair</code>
-**Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: <code>PointPair</code> - position at index i  
-**Brief**: Get position at integer index  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| i | <code>number</code> | index of point pair |
-
-<a name="Trajectory+add"></a>
-
-### trajectory.add(pair, step) ⇒ [<code>Trajectory</code>](#Trajectory)
-**Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: [<code>Trajectory</code>](#Trajectory) - reference to this  
-**Brief**: Add a new point pair to the trajectory  
+### pointPair.homothetic(scalar) ⇒ [<code>PointPair</code>](#PointPair)
+**Kind**: instance method of [<code>PointPair</code>](#PointPair)  
+**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
+**Brief**: Homothetic transformation of the point pair  
+**Details**: a homothetic transformation is a scalar multiplication of the
+of the two points contained in the point pair  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| pair | <code>PointPair</code> | position point pair |
-| step | <code>number</code> \| <code>undefined</code> | time step elapsed between last position |
+| scalar | <code>Vector3</code> | translation vector |
 
-<a name="Trajectory+clear"></a>
+<a name="PointPair+transform"></a>
 
-### trajectory.clear() ⇒ [<code>Trajectory</code>](#Trajectory)
-**Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: [<code>Trajectory</code>](#Trajectory) - reference to this  
-**Brief**: Clears the trajectory  
-**Details**: Removes all pairs at steps  
-<a name="Trajectory.discrete"></a>
+### pointPair.transform(matrix) ⇒ [<code>PointPair</code>](#PointPair)
+**Kind**: instance method of [<code>PointPair</code>](#PointPair)  
+**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
+**Brief**: Matrix transformation of the point pair  
 
-### Trajectory.discrete(vectors, step, origin) ⇒ [<code>Trajectory</code>](#Trajectory)
-**Kind**: static method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: [<code>Trajectory</code>](#Trajectory) - newly created trajectory  
-**Brief**: Constant origin trajectory from array of position vectors  
+| Param | Type | Description |
+| --- | --- | --- |
+| matrix | <code>Matrix3</code> | transformation matrix |
 
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| vectors | <code>Array</code> |  | storing position of the object as a Vector3 |
-| step | <code>Array</code> \| <code>number</code> | <code>1</code> | time step between each position |
-| origin | <code>Vector3</code> |  | origin to use all along the trajectory |
+<a name="PointPair+affine"></a>
+
+### pointPair.affine(matrix, vector) ⇒ [<code>PointPair</code>](#PointPair)
+**Kind**: instance method of [<code>PointPair</code>](#PointPair)  
+**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
+**Brief**: Affine transfoËrmation of the point pair  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| matrix | <code>Matrix3</code> | transformation matrix |
+| vector | <code>Matrix3</code> | translation vector |
+
+<a name="PointPair.zeros"></a>
+
+### PointPair.zeros(u) ⇒ [<code>PointPair</code>](#PointPair)
+**Kind**: static method of [<code>PointPair</code>](#PointPair)  
+**Returns**: [<code>PointPair</code>](#PointPair) - newly created point pair  
+**Brief**: point pair of length 0  
+
+| Param | Description |
+| --- | --- |
+| u | absolution position of the point pair |
+
+<a name="PointPair.vect"></a>
+
+### PointPair.vect(u) ⇒ [<code>PointPair</code>](#PointPair)
+**Kind**: static method of [<code>PointPair</code>](#PointPair)  
+**Returns**: [<code>PointPair</code>](#PointPair) - newly created point pair  
+**Brief**: point pair by providing the mobile only  
+**Details**: origin is set to 0. The point pair represents only a vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | <code>Vector3</code> | absolute position of the mobile |
 

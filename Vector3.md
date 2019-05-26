@@ -1,408 +1,605 @@
 ## Classes
 
 <dl>
-<dt><a href="#Matrix3">Matrix3</a></dt>
+<dt><a href="#Vector3">Vector3</a></dt>
 <dd></dd>
-<dt><a href="#Matrix3">Matrix3</a></dt>
+<dt><a href="#Vector3">Vector3</a></dt>
 <dd></dd>
 </dl>
 
-<a name="Matrix3"></a>
+<a name="Vector3"></a>
 
-## Matrix3
+## Vector3
 **Kind**: global class  
 **Date**: 09/05/2019  
-**Brief**: Representation of 3x3 matrices  
-**Details**: The matrix is stored in memory as an aggregation of three Vector3 rows : x, y, z.
+**Brief**: Representation of 3D vectors  
+**Details**: TEST The 3D vectors are stored by components using cartesian coordinates (x, y, z).
 
-Access a component of the matrix using the following syntax : m.i.j where
-both i and j e be equal to x, y or z. eg m.x.x or m.y.z
+Vector3 class allows to perform vector space operations between vectors (u + v, s * u).
+Operations are performed using a object-syntax eg. u.add(v), they e be chained eg. u.add(v).mul(s).
 
-Matrix3 class extends vector space operations from Vector3 and provide other
-matrix related algebraical operations.
+Vector3 class provides setters and getters for cylindrical (r, theta, z)
+and spherical coordinates (r, theta, phi).
 
-Matrix3 class is designed to provide fast inversion, product and determinant
-computation.
+Vector3 class is designed to provide many features related to geometry such
+as compute the angle between two vector, the cross product.
 
-It provides many generators and especially for rotation matrices.  
+The Vector3 class provides vectors generator in a numpy-style syntax such as ones, zeros, ...
+
+We denote the canonical basis of 3D euclidean space ex, ey, ez such that :
+ex = (1, 0, 0), ey = (0, 1, 0), ez = (0, 0, 1)  
 **Author**: samiBendou sbdh75@gmail.com  
+**Properties**
 
-* [Matrix3](#Matrix3)
+| Name | Type | Description |
+| --- | --- | --- |
+| r | <code>number</code> | length of this vector, also the r spherical coordinate |
+| theta | <code>number</code> | angle between ex and this vector in radians |
+| phi | <code>number</code> | angle between ez and this vector in radians |
+| rxy | <code>number</code> | length of the projection of this vector on the (ex, ey) plan |
+
+
+* [Vector3](#Vector3)
+    * [new Vector3(x, y, z)](#new_Vector3_new)
     * _instance_
-        * [.trans](#Matrix3+trans) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.det](#Matrix3+det) ⇒ <code>number</code>
-        * [.inv](#Matrix3+inv) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.prod(m)](#Matrix3+prod) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.map(u)](#Matrix3+map) ⇒ <code>Vector3</code>
+        * [.opp](#Vector3+opp) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.setRThetaPhi()](#Vector3+setRThetaPhi)
+        * [.fill(s)](#Vector3+fill)
+        * [.add(u)](#Vector3+add) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.sub(u)](#Vector3+sub) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.mul(s)](#Vector3+mul) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.div(s)](#Vector3+div) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.scal(u)](#Vector3+scal) ⇒ <code>number</code>
+        * [.cross(u)](#Vector3+cross) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.dist(u)](#Vector3+dist) ⇒ <code>number</code>
+        * [.angle(u)](#Vector3+angle) ⇒ <code>number</code>
+        * [.cos(u)](#Vector3+cos) ⇒ <code>number</code>
+        * [.sin(u)](#Vector3+sin) ⇒ <code>number</code>
+        * [.tan(u)](#Vector3+tan) ⇒ <code>number</code>
     * _static_
-        * [.eye](#Matrix3.eye) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.scal(s)](#Matrix3.scal) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.e(i, j)](#Matrix3.e) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.prod(matrices)](#Matrix3.prod) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.rotX(theta)](#Matrix3.rotX) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.rotY(theta)](#Matrix3.rotY) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.rotZ(theta)](#Matrix3.rotZ) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.makeRot()](#Matrix3.makeRot) ⇒ <code>function</code>
-        * [.makeAffine(m, v)](#Matrix3.makeAffine) ⇒ <code>function</code>
-        * [.fromArray(arr)](#Matrix3.fromArray) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.tens(u, v)](#Matrix3.tens) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.zeros](#Vector3.zeros) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.ones](#Vector3.ones) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.ex](#Vector3.ex) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.ey](#Vector3.ey) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.ez](#Vector3.ez) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.scal(s)](#Vector3.scal) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.e(k)](#Vector3.e) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.sum(vectors)](#Vector3.sum) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.comb(scalars, vectors)](#Vector3.comb) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.fromArray(arr)](#Vector3.fromArray) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.der(vectors, steps)](#Vector3.der) ⇒ <code>Array</code>
 
-<a name="Matrix3+trans"></a>
+<a name="new_Vector3_new"></a>
 
-### matrix3.trans ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: instance property of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of the transposed matrix  
-**Brief**: Transpose the matrix  
-<a name="Matrix3+det"></a>
+### new Vector3(x, y, z)
 
-### matrix3.det ⇒ <code>number</code>
-**Kind**: instance property of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: <code>number</code> - value of the determinant  
-**Brief**: Determinant of a matrix  
-<a name="Matrix3+inv"></a>
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| x | <code>number</code> | <code>0</code> | x coordinate |
+| y | <code>number</code> | <code>0</code> | y coordinate |
+| z | <code>number</code> | <code>0</code> | z coordinate |
 
-### matrix3.inv ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: instance property of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of the inverse matrix  
-**Brief**: Inverse of a matrix  
-**Details**: returns a NaN matrix when the determinant is 0  
-<a name="Matrix3+prod"></a>
+<a name="Vector3+opp"></a>
 
-### matrix3.prod(m) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: instance method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of the product  
-**Brief**: Product between two matrix  
+### vector3.opp ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance property of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
+**Brief**: Opposite of the vector  
+<a name="Vector3+setRThetaPhi"></a>
 
-| Param | Type | Description |
-| --- | --- | --- |
-| m | [<code>Matrix3</code>](#Matrix3) | matrix to multiply |
+### vector3.setRThetaPhi()
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Brief**: sets spherical coordinates  
+**Details**: Transforms spherical coordinates to cartesian coordinates  
+<a name="Vector3+fill"></a>
 
-<a name="Matrix3+map"></a>
-
-### matrix3.map(u) ⇒ <code>Vector3</code>
-**Kind**: instance method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: <code>Vector3</code> - value of linear mapping  
-**Brief**: Product between matrix and vector  
-**Details**: Also called linear mapping between matrix and vector  
+### vector3.fill(s)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Brief**: fills the vector with a single value  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| u | <code>Vector3</code> | vector to multiply |
+| s | <code>number</code> | value used to fill |
 
-<a name="Matrix3.eye"></a>
+<a name="Vector3+add"></a>
 
-### Matrix3.eye ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static property of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of identity matrix  
-**Brief**: Identity matrix  
-**Details**: Diagonal matrix filled with 1  
-<a name="Matrix3.scal"></a>
+### vector3.add(u) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
+**Brief**: Addition between two vectors  
 
-### Matrix3.scal(s) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of scalar matrix  
-**Brief**: Scalar matrix  
-**Details**: Diagonal matrix filled with a single value  
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | vector to add |
+
+<a name="Vector3+sub"></a>
+
+### vector3.sub(u) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
+**Brief**: Subtraction between two vectors  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | vector to subtract |
+
+<a name="Vector3+mul"></a>
+
+### vector3.mul(s) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
+**Brief**: Scalar multiplication of the vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| s | <code>number</code> | scalar to multiply |
+
+<a name="Vector3+div"></a>
+
+### vector3.div(s) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
+**Brief**: Scalar division of the vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| s | <code>number</code> | scalar to divide |
+
+<a name="Vector3+scal"></a>
+
+### vector3.scal(u) ⇒ <code>number</code>
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: <code>number</code> - value of scalar multiplication  
+**Brief**: Scalar product of two vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | Vector to multiply |
+
+<a name="Vector3+cross"></a>
+
+### vector3.cross(u) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - value of cross product  
+**Brief**: Cross product of two vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | Vector to multiply |
+
+<a name="Vector3+dist"></a>
+
+### vector3.dist(u) ⇒ <code>number</code>
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: <code>number</code> - value of the distance  
+**Brief**: Distance between two vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | Other vector |
+
+<a name="Vector3+angle"></a>
+
+### vector3.angle(u) ⇒ <code>number</code>
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: <code>number</code> - value of the angle in radians  
+**Brief**: Angle between two vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | Other vector |
+
+<a name="Vector3+cos"></a>
+
+### vector3.cos(u) ⇒ <code>number</code>
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: <code>number</code> - value of the cosine  
+**Brief**: Cosine of the angle between two vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | Other vector |
+
+<a name="Vector3+sin"></a>
+
+### vector3.sin(u) ⇒ <code>number</code>
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: <code>number</code> - value of the sine  
+**Brief**: Sine of the angle between two vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | Other vector |
+
+<a name="Vector3+tan"></a>
+
+### vector3.tan(u) ⇒ <code>number</code>
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: <code>number</code> - value of the tangent  
+**Brief**: Tangent of the angle between two vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | Other vector |
+
+<a name="Vector3.zeros"></a>
+
+### Vector3.zeros ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static property of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - vector filled with 0  
+<a name="Vector3.ones"></a>
+
+### Vector3.ones ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static property of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - vector filled with 1  
+<a name="Vector3.ex"></a>
+
+### Vector3.ex ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static property of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - (1 0 0)  
+<a name="Vector3.ey"></a>
+
+### Vector3.ey ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static property of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - (0 1 0)  
+<a name="Vector3.ez"></a>
+
+### Vector3.ez ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static property of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - (0 0 1)  
+<a name="Vector3.scal"></a>
+
+### Vector3.scal(s) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - vector filled with s  
+**Brief**: Scalar vector  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | s | <code>number</code> | scalar value |
 
-<a name="Matrix3.e"></a>
+<a name="Vector3.e"></a>
 
-### Matrix3.e(i, j) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of canonical matrix  
-**Brief**: Canonical matrix  
-**Details**: Matrix with 0 everywhere except in i, j position  
+### Vector3.e(k) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Brief**: Canonical basis  
+**Details**: The basis is ordered as e0 = ex, e1 = ey, e2 = ez  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| i | <code>number</code> | row index of 1 |
-| j | <code>number</code> | column index of 1 |
+| Param |
+| --- |
+| k | 
 
-<a name="Matrix3.prod"></a>
+<a name="Vector3.sum"></a>
 
-### Matrix3.prod(matrices) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of the product  
-**Details**: Product of the matrices in array  
-**Details**: The product is performed in the same order of the elements in the array  
+### Vector3.sum(vectors) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - value of the sum  
+**Brief**: Sums vectors in array  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| matrices | <code>Array</code> | array of Vector3 |
+| vectors | <code>Array</code> | array of Vector3 |
 
-<a name="Matrix3.rotX"></a>
+<a name="Vector3.comb"></a>
 
-### Matrix3.rotX(theta) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - Value of rotation matrix for specified angle  
-**Brief**: rotation matrix of axis (0, ex)  
-**Details**: anticlockwise rotation  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| theta | <code>number</code> | angle of rotation |
-
-<a name="Matrix3.rotY"></a>
-
-### Matrix3.rotY(theta) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - Value of rotation matrix for specified angle  
-**Brief**: rotation matrix of axis (0, ey)  
-**Details**: anticlockwise rotation  
+### Vector3.comb(scalars, vectors) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - value of linear combination  
+**Brief**: Linear combination of vectors in array with scalars  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| theta | <code>number</code> | angle of rotation |
+| scalars | <code>Array</code> | array of numbers |
+| vectors | <code>Array</code> | array of Vector3 |
 
-<a name="Matrix3.rotZ"></a>
+<a name="Vector3.fromArray"></a>
 
-### Matrix3.rotZ(theta) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - Value of rotation matrix for specified angle  
-**Brief**: rotation matrix of axis (0, ez)  
-**Details**: anticlockwise rotation  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| theta | <code>number</code> | angle of rotation |
-
-<a name="Matrix3.makeRot"></a>
-
-### Matrix3.makeRot() ⇒ <code>function</code>
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: <code>function</code> - Value of rotation matrix for specified angle  
-**Brief**: rotation matrix with specified axis and angle  
-**Details**: anticlockwise rotation  
-<a name="Matrix3.makeAffine"></a>
-
-### Matrix3.makeAffine(m, v) ⇒ <code>function</code>
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Brief**: Creates an affine transformation of the vector  
-**Details**: Generates a Javascript function that returns the affine transform of the vector  
+### Vector3.fromArray(arr) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - newly created vector  
+**Brief**: Create a vector with given array  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| m | [<code>Matrix3</code>](#Matrix3) | matrix of the affine transform |
-| v | <code>Vector3</code> | vector of the affine transform |
+| arr | <code>Array</code> | array containing cartesian coordinates |
 
-<a name="Matrix3.fromArray"></a>
+<a name="Vector3.der"></a>
 
-### Matrix3.fromArray(arr) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - newly created matrix  
-**Brief**: Create a matrix with given array  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| arr | <code>Array</code> | bi-dimensional array containing rows of the matrix |
-
-<a name="Matrix3.tens"></a>
-
-### Matrix3.tens(u, v) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of the matrix product  
-**Brief**: tensor product of two vectors  
-**Details**: tensor product is the matrix obtained from two vectors
-such that mij = ui * vj  
+### Vector3.der(vectors, steps) ⇒ <code>Array</code>
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Returns**: <code>Array</code> - array representing the value of the derivative  
+**Brief**: Derivative of an array of vector with given steps  
+**Details**: Representing derivative of the array of Vector3 depending on a variable s
+such that s0 = 0, smax = sum of the steps
+If the original array is of size N, than the derivative is of size N - 1  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| u | <code>Vector3</code> | first vector to transform |
-| v | <code>Vector3</code> | second vector to transform |
+| vectors | <code>Array</code> | array of Vector3 to process |
+| steps | <code>Array</code> | array of numbers representing steps between Vector3 |
 
-<a name="Matrix3"></a>
+<a name="Vector3"></a>
 
-## Matrix3
+## Vector3
 **Kind**: global class  
-**Brief**: Construct a matrix by explicitly giving components  
-**Details**: The component are ordered as rows, eg. Matrix3(1, 2, 3) fills the first row with (1 2 3)  
+**Brief**: Construct a Vector3 using cartesian coordinates  
 
-* [Matrix3](#Matrix3)
+* [Vector3](#Vector3)
+    * [new Vector3(x, y, z)](#new_Vector3_new)
     * _instance_
-        * [.trans](#Matrix3+trans) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.det](#Matrix3+det) ⇒ <code>number</code>
-        * [.inv](#Matrix3+inv) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.prod(m)](#Matrix3+prod) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.map(u)](#Matrix3+map) ⇒ <code>Vector3</code>
+        * [.opp](#Vector3+opp) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.setRThetaPhi()](#Vector3+setRThetaPhi)
+        * [.fill(s)](#Vector3+fill)
+        * [.add(u)](#Vector3+add) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.sub(u)](#Vector3+sub) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.mul(s)](#Vector3+mul) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.div(s)](#Vector3+div) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.scal(u)](#Vector3+scal) ⇒ <code>number</code>
+        * [.cross(u)](#Vector3+cross) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.dist(u)](#Vector3+dist) ⇒ <code>number</code>
+        * [.angle(u)](#Vector3+angle) ⇒ <code>number</code>
+        * [.cos(u)](#Vector3+cos) ⇒ <code>number</code>
+        * [.sin(u)](#Vector3+sin) ⇒ <code>number</code>
+        * [.tan(u)](#Vector3+tan) ⇒ <code>number</code>
     * _static_
-        * [.eye](#Matrix3.eye) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.scal(s)](#Matrix3.scal) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.e(i, j)](#Matrix3.e) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.prod(matrices)](#Matrix3.prod) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.rotX(theta)](#Matrix3.rotX) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.rotY(theta)](#Matrix3.rotY) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.rotZ(theta)](#Matrix3.rotZ) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.makeRot()](#Matrix3.makeRot) ⇒ <code>function</code>
-        * [.makeAffine(m, v)](#Matrix3.makeAffine) ⇒ <code>function</code>
-        * [.fromArray(arr)](#Matrix3.fromArray) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.tens(u, v)](#Matrix3.tens) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.zeros](#Vector3.zeros) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.ones](#Vector3.ones) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.ex](#Vector3.ex) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.ey](#Vector3.ey) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.ez](#Vector3.ez) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.scal(s)](#Vector3.scal) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.e(k)](#Vector3.e) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.sum(vectors)](#Vector3.sum) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.comb(scalars, vectors)](#Vector3.comb) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.fromArray(arr)](#Vector3.fromArray) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.der(vectors, steps)](#Vector3.der) ⇒ <code>Array</code>
 
-<a name="Matrix3+trans"></a>
+<a name="new_Vector3_new"></a>
 
-### matrix3.trans ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: instance property of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of the transposed matrix  
-**Brief**: Transpose the matrix  
-<a name="Matrix3+det"></a>
+### new Vector3(x, y, z)
 
-### matrix3.det ⇒ <code>number</code>
-**Kind**: instance property of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: <code>number</code> - value of the determinant  
-**Brief**: Determinant of a matrix  
-<a name="Matrix3+inv"></a>
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| x | <code>number</code> | <code>0</code> | x coordinate |
+| y | <code>number</code> | <code>0</code> | y coordinate |
+| z | <code>number</code> | <code>0</code> | z coordinate |
 
-### matrix3.inv ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: instance property of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of the inverse matrix  
-**Brief**: Inverse of a matrix  
-**Details**: returns a NaN matrix when the determinant is 0  
-<a name="Matrix3+prod"></a>
+<a name="Vector3+opp"></a>
 
-### matrix3.prod(m) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: instance method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of the product  
-**Brief**: Product between two matrix  
+### vector3.opp ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance property of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
+**Brief**: Opposite of the vector  
+<a name="Vector3+setRThetaPhi"></a>
 
-| Param | Type | Description |
-| --- | --- | --- |
-| m | [<code>Matrix3</code>](#Matrix3) | matrix to multiply |
+### vector3.setRThetaPhi()
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Brief**: sets spherical coordinates  
+**Details**: Transforms spherical coordinates to cartesian coordinates  
+<a name="Vector3+fill"></a>
 
-<a name="Matrix3+map"></a>
-
-### matrix3.map(u) ⇒ <code>Vector3</code>
-**Kind**: instance method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: <code>Vector3</code> - value of linear mapping  
-**Brief**: Product between matrix and vector  
-**Details**: Also called linear mapping between matrix and vector  
+### vector3.fill(s)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Brief**: fills the vector with a single value  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| u | <code>Vector3</code> | vector to multiply |
+| s | <code>number</code> | value used to fill |
 
-<a name="Matrix3.eye"></a>
+<a name="Vector3+add"></a>
 
-### Matrix3.eye ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static property of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of identity matrix  
-**Brief**: Identity matrix  
-**Details**: Diagonal matrix filled with 1  
-<a name="Matrix3.scal"></a>
+### vector3.add(u) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
+**Brief**: Addition between two vectors  
 
-### Matrix3.scal(s) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of scalar matrix  
-**Brief**: Scalar matrix  
-**Details**: Diagonal matrix filled with a single value  
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | vector to add |
+
+<a name="Vector3+sub"></a>
+
+### vector3.sub(u) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
+**Brief**: Subtraction between two vectors  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | vector to subtract |
+
+<a name="Vector3+mul"></a>
+
+### vector3.mul(s) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
+**Brief**: Scalar multiplication of the vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| s | <code>number</code> | scalar to multiply |
+
+<a name="Vector3+div"></a>
+
+### vector3.div(s) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
+**Brief**: Scalar division of the vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| s | <code>number</code> | scalar to divide |
+
+<a name="Vector3+scal"></a>
+
+### vector3.scal(u) ⇒ <code>number</code>
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: <code>number</code> - value of scalar multiplication  
+**Brief**: Scalar product of two vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | Vector to multiply |
+
+<a name="Vector3+cross"></a>
+
+### vector3.cross(u) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - value of cross product  
+**Brief**: Cross product of two vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | Vector to multiply |
+
+<a name="Vector3+dist"></a>
+
+### vector3.dist(u) ⇒ <code>number</code>
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: <code>number</code> - value of the distance  
+**Brief**: Distance between two vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | Other vector |
+
+<a name="Vector3+angle"></a>
+
+### vector3.angle(u) ⇒ <code>number</code>
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: <code>number</code> - value of the angle in radians  
+**Brief**: Angle between two vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | Other vector |
+
+<a name="Vector3+cos"></a>
+
+### vector3.cos(u) ⇒ <code>number</code>
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: <code>number</code> - value of the cosine  
+**Brief**: Cosine of the angle between two vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | Other vector |
+
+<a name="Vector3+sin"></a>
+
+### vector3.sin(u) ⇒ <code>number</code>
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: <code>number</code> - value of the sine  
+**Brief**: Sine of the angle between two vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | Other vector |
+
+<a name="Vector3+tan"></a>
+
+### vector3.tan(u) ⇒ <code>number</code>
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: <code>number</code> - value of the tangent  
+**Brief**: Tangent of the angle between two vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | Other vector |
+
+<a name="Vector3.zeros"></a>
+
+### Vector3.zeros ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static property of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - vector filled with 0  
+<a name="Vector3.ones"></a>
+
+### Vector3.ones ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static property of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - vector filled with 1  
+<a name="Vector3.ex"></a>
+
+### Vector3.ex ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static property of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - (1 0 0)  
+<a name="Vector3.ey"></a>
+
+### Vector3.ey ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static property of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - (0 1 0)  
+<a name="Vector3.ez"></a>
+
+### Vector3.ez ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static property of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - (0 0 1)  
+<a name="Vector3.scal"></a>
+
+### Vector3.scal(s) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - vector filled with s  
+**Brief**: Scalar vector  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | s | <code>number</code> | scalar value |
 
-<a name="Matrix3.e"></a>
+<a name="Vector3.e"></a>
 
-### Matrix3.e(i, j) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of canonical matrix  
-**Brief**: Canonical matrix  
-**Details**: Matrix with 0 everywhere except in i, j position  
+### Vector3.e(k) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Brief**: Canonical basis  
+**Details**: The basis is ordered as e0 = ex, e1 = ey, e2 = ez  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| i | <code>number</code> | row index of 1 |
-| j | <code>number</code> | column index of 1 |
+| Param |
+| --- |
+| k | 
 
-<a name="Matrix3.prod"></a>
+<a name="Vector3.sum"></a>
 
-### Matrix3.prod(matrices) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of the product  
-**Details**: Product of the matrices in array  
-**Details**: The product is performed in the same order of the elements in the array  
+### Vector3.sum(vectors) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - value of the sum  
+**Brief**: Sums vectors in array  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| matrices | <code>Array</code> | array of Vector3 |
+| vectors | <code>Array</code> | array of Vector3 |
 
-<a name="Matrix3.rotX"></a>
+<a name="Vector3.comb"></a>
 
-### Matrix3.rotX(theta) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - Value of rotation matrix for specified angle  
-**Brief**: rotation matrix of axis (0, ex)  
-**Details**: anticlockwise rotation  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| theta | <code>number</code> | angle of rotation |
-
-<a name="Matrix3.rotY"></a>
-
-### Matrix3.rotY(theta) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - Value of rotation matrix for specified angle  
-**Brief**: rotation matrix of axis (0, ey)  
-**Details**: anticlockwise rotation  
+### Vector3.comb(scalars, vectors) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - value of linear combination  
+**Brief**: Linear combination of vectors in array with scalars  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| theta | <code>number</code> | angle of rotation |
+| scalars | <code>Array</code> | array of numbers |
+| vectors | <code>Array</code> | array of Vector3 |
 
-<a name="Matrix3.rotZ"></a>
+<a name="Vector3.fromArray"></a>
 
-### Matrix3.rotZ(theta) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - Value of rotation matrix for specified angle  
-**Brief**: rotation matrix of axis (0, ez)  
-**Details**: anticlockwise rotation  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| theta | <code>number</code> | angle of rotation |
-
-<a name="Matrix3.makeRot"></a>
-
-### Matrix3.makeRot() ⇒ <code>function</code>
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: <code>function</code> - Value of rotation matrix for specified angle  
-**Brief**: rotation matrix with specified axis and angle  
-**Details**: anticlockwise rotation  
-<a name="Matrix3.makeAffine"></a>
-
-### Matrix3.makeAffine(m, v) ⇒ <code>function</code>
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Brief**: Creates an affine transformation of the vector  
-**Details**: Generates a Javascript function that returns the affine transform of the vector  
+### Vector3.fromArray(arr) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - newly created vector  
+**Brief**: Create a vector with given array  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| m | [<code>Matrix3</code>](#Matrix3) | matrix of the affine transform |
-| v | <code>Vector3</code> | vector of the affine transform |
+| arr | <code>Array</code> | array containing cartesian coordinates |
 
-<a name="Matrix3.fromArray"></a>
+<a name="Vector3.der"></a>
 
-### Matrix3.fromArray(arr) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - newly created matrix  
-**Brief**: Create a matrix with given array  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| arr | <code>Array</code> | bi-dimensional array containing rows of the matrix |
-
-<a name="Matrix3.tens"></a>
-
-### Matrix3.tens(u, v) ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of the matrix product  
-**Brief**: tensor product of two vectors  
-**Details**: tensor product is the matrix obtained from two vectors
-such that mij = ui * vj  
+### Vector3.der(vectors, steps) ⇒ <code>Array</code>
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Returns**: <code>Array</code> - array representing the value of the derivative  
+**Brief**: Derivative of an array of vector with given steps  
+**Details**: Representing derivative of the array of Vector3 depending on a variable s
+such that s0 = 0, smax = sum of the steps
+If the original array is of size N, than the derivative is of size N - 1  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| u | <code>Vector3</code> | first vector to transform |
-| v | <code>Vector3</code> | second vector to transform |
+| vectors | <code>Array</code> | array of Vector3 to process |
+| steps | <code>Array</code> | array of numbers representing steps between Vector3 |
 

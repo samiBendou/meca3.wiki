@@ -42,10 +42,10 @@ It provides many generators and especially for rotation matrices.
         * [.rotX(theta)](#Matrix3.rotX) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.rotY(theta)](#Matrix3.rotY) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.rotZ(theta)](#Matrix3.rotZ) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.rot(theta)](#Matrix3.rot) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.fromArray(arr)](#Matrix3.fromArray) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.tens(u)](#Matrix3.tens) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.makeRot()](#Matrix3.makeRot) ⇒ <code>function</code>
         * [.makeAffine(m, v)](#Matrix3.makeAffine) ⇒ <code>function</code>
+        * [.fromArray(arr)](#Matrix3.fromArray) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.tens(u, v)](#Matrix3.tens) ⇒ [<code>Matrix3</code>](#Matrix3)
 
 <a name="Matrix3+trans"></a>
 
@@ -169,17 +169,24 @@ It provides many generators and especially for rotation matrices.
 | --- | --- | --- |
 | theta | <code>number</code> | angle of rotation |
 
-<a name="Matrix3.rot"></a>
+<a name="Matrix3.makeRot"></a>
 
-### Matrix3.rot(theta) ⇒ [<code>Matrix3</code>](#Matrix3)
+### Matrix3.makeRot() ⇒ <code>function</code>
 **Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - Value of rotation matrix for specified angle  
+**Returns**: <code>function</code> - Value of rotation matrix for specified angle  
 **Brief**: rotation matrix with specified axis and angle  
 **Details**: anticlockwise rotation  
+<a name="Matrix3.makeAffine"></a>
+
+### Matrix3.makeAffine(m, v) ⇒ <code>function</code>
+**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
+**Brief**: Creates an affine transformation of the vector  
+**Details**: Generates a Javascript function that returns the affine transform of the vector  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| theta | <code>number</code> | angle of rotation |
+| m | [<code>Matrix3</code>](#Matrix3) | matrix of the affine transform |
+| v | <code>Vector3</code> | vector of the affine transform |
 
 <a name="Matrix3.fromArray"></a>
 
@@ -194,28 +201,17 @@ It provides many generators and especially for rotation matrices.
 
 <a name="Matrix3.tens"></a>
 
-### Matrix3.tens(u) ⇒ [<code>Matrix3</code>](#Matrix3)
+### Matrix3.tens(u, v) ⇒ [<code>Matrix3</code>](#Matrix3)
 **Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
 **Returns**: [<code>Matrix3</code>](#Matrix3) - value of the matrix product  
-**Brief**: tensor product of a vector against itself  
+**Brief**: tensor product of two vectors  
 **Details**: tensor product is the matrix obtained from two vectors
 such that mij = ui * vj  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| u | <code>Vector3</code> | vector to transform |
-
-<a name="Matrix3.makeAffine"></a>
-
-### Matrix3.makeAffine(m, v) ⇒ <code>function</code>
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Brief**: Creates an affine transformation of the vector  
-**Details**: Generates a Javascript function that returns the affine transform of the vector  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| m | [<code>Matrix3</code>](#Matrix3) | matrix of the affine transform |
-| v | <code>Vector3</code> | vector of the affine transform |
+| u | <code>Vector3</code> | first vector to transform |
+| v | <code>Vector3</code> | second vector to transform |
 
 <a name="Matrix3"></a>
 
@@ -239,10 +235,10 @@ such that mij = ui * vj
         * [.rotX(theta)](#Matrix3.rotX) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.rotY(theta)](#Matrix3.rotY) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.rotZ(theta)](#Matrix3.rotZ) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.rot(theta)](#Matrix3.rot) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.fromArray(arr)](#Matrix3.fromArray) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.tens(u)](#Matrix3.tens) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.makeRot()](#Matrix3.makeRot) ⇒ <code>function</code>
         * [.makeAffine(m, v)](#Matrix3.makeAffine) ⇒ <code>function</code>
+        * [.fromArray(arr)](#Matrix3.fromArray) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.tens(u, v)](#Matrix3.tens) ⇒ [<code>Matrix3</code>](#Matrix3)
 
 <a name="Matrix3+trans"></a>
 
@@ -366,17 +362,24 @@ such that mij = ui * vj
 | --- | --- | --- |
 | theta | <code>number</code> | angle of rotation |
 
-<a name="Matrix3.rot"></a>
+<a name="Matrix3.makeRot"></a>
 
-### Matrix3.rot(theta) ⇒ [<code>Matrix3</code>](#Matrix3)
+### Matrix3.makeRot() ⇒ <code>function</code>
 **Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - Value of rotation matrix for specified angle  
+**Returns**: <code>function</code> - Value of rotation matrix for specified angle  
 **Brief**: rotation matrix with specified axis and angle  
 **Details**: anticlockwise rotation  
+<a name="Matrix3.makeAffine"></a>
+
+### Matrix3.makeAffine(m, v) ⇒ <code>function</code>
+**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
+**Brief**: Creates an affine transformation of the vector  
+**Details**: Generates a Javascript function that returns the affine transform of the vector  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| theta | <code>number</code> | angle of rotation |
+| m | [<code>Matrix3</code>](#Matrix3) | matrix of the affine transform |
+| v | <code>Vector3</code> | vector of the affine transform |
 
 <a name="Matrix3.fromArray"></a>
 
@@ -391,26 +394,15 @@ such that mij = ui * vj
 
 <a name="Matrix3.tens"></a>
 
-### Matrix3.tens(u) ⇒ [<code>Matrix3</code>](#Matrix3)
+### Matrix3.tens(u, v) ⇒ [<code>Matrix3</code>](#Matrix3)
 **Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
 **Returns**: [<code>Matrix3</code>](#Matrix3) - value of the matrix product  
-**Brief**: tensor product of a vector against itself  
+**Brief**: tensor product of two vectors  
 **Details**: tensor product is the matrix obtained from two vectors
 such that mij = ui * vj  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| u | <code>Vector3</code> | vector to transform |
-
-<a name="Matrix3.makeAffine"></a>
-
-### Matrix3.makeAffine(m, v) ⇒ <code>function</code>
-**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
-**Brief**: Creates an affine transformation of the vector  
-**Details**: Generates a Javascript function that returns the affine transform of the vector  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| m | [<code>Matrix3</code>](#Matrix3) | matrix of the affine transform |
-| v | <code>Vector3</code> | vector of the affine transform |
+| u | <code>Vector3</code> | first vector to transform |
+| v | <code>Vector3</code> | second vector to transform |
 
