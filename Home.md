@@ -15,10 +15,12 @@ meca3 library is designed to :
 
 The module is divided in sub-modules. Each of theses contains a class with the same name of the sub-module. For example,
 `Vector3.js` sub-module contains the `Vector3` class.
- 
+
 ##### Structure of package
 
 The package has an object oriented structure as follows :
+
+https://www.lucidchart.com/invitations/accept/773cbbed-c879-4c6d-9eb5-9bf40944b245
 
 ![Class Diagram](https://github.com/samiBendou/meca3/blob/master/classdiagram.png?raw=true)
 
