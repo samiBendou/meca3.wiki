@@ -40,6 +40,7 @@ PointPair class allows to manipulate relative coordinates of the mobile using th
         * [.affine(matrix, vector)](#PointPair+affine) ⇒ [<code>PointPair</code>](#PointPair)
     * _static_
         * [.zeros(u)](#PointPair.zeros) ⇒ [<code>PointPair</code>](#PointPair)
+        * [.vect(u)](#PointPair.vect) ⇒ [<code>PointPair</code>](#PointPair)
 
 <a name="new_PointPair_new"></a>
 
@@ -107,6 +108,18 @@ of the two points contained in the point pair
 | Param | Description |
 | --- | --- |
 | u | absolution position of the point pair |
+
+<a name="PointPair.vect"></a>
+
+### PointPair.vect(u) ⇒ [<code>PointPair</code>](#PointPair)
+**Kind**: static method of [<code>PointPair</code>](#PointPair)  
+**Returns**: [<code>PointPair</code>](#PointPair) - newly created point pair  
+**Brief**: point pair by providing the mobile only  
+**Details**: origin is set to 0. The point pair represents only a vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | <code>Vector3</code> | absolute position of the mobile |
 
 <a name="PointPair"></a>
 
@@ -123,6 +136,7 @@ of the two points contained in the point pair
         * [.affine(matrix, vector)](#PointPair+affine) ⇒ [<code>PointPair</code>](#PointPair)
     * _static_
         * [.zeros(u)](#PointPair.zeros) ⇒ [<code>PointPair</code>](#PointPair)
+        * [.vect(u)](#PointPair.vect) ⇒ [<code>PointPair</code>](#PointPair)
 
 <a name="new_PointPair_new"></a>
 
@@ -190,4 +204,16 @@ of the two points contained in the point pair
 | Param | Description |
 | --- | --- |
 | u | absolution position of the point pair |
+
+<a name="PointPair.vect"></a>
+
+### PointPair.vect(u) ⇒ [<code>PointPair</code>](#PointPair)
+**Kind**: static method of [<code>PointPair</code>](#PointPair)  
+**Returns**: [<code>PointPair</code>](#PointPair) - newly created point pair  
+**Brief**: point pair by providing the mobile only  
+**Details**: origin is set to 0. The point pair represents only a vector  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | <code>Vector3</code> | absolute position of the mobile |
 
