@@ -20,40 +20,34 @@
 - v = du/dt is the derivative of u
 
 This solver is designed to be used in two ways :
-1. Step by step solving. Get the next value of u giving the current and previous values of u
-2. Trajectory solving. Give the number of steps, u0 and v0 and get an array containing u at each step
+1. Step by dt solving. Get the next value of u giving the current and previous values of u
+2. Trajectory solving. Give the number of steps, u0 and v0 and get an array containing u at each dt
 
 Only explicit Euler's method is available for the moment.
 
-The solver stores the field function used as Javacript function and the time step between each solving step
+The solver stores the field function used as Javacript function and the time dt between each solving dt
 as a real number  
 **Author**: samiBendou sbdh75@gmail.com  
-**Properties**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| field | <code>function</code> | Javascript function representing the output of the f(., .) function. |
-| step | <code>Number</code> | Constant time step between two solving instant. |
-
 
 * [Solver](#Solver)
-    * [new Solver(field, step)](#new_Solver_new)
-    * [.eulerStep(cur, prev, t)](#Solver+eulerStep) ⇒ <code>Vector3</code>
+    * [new Solver(field, dt)](#new_Solver_new)
+    * [.step(cur, prev, t)](#Solver+step) ⇒ <code>Vector3</code>
     * [.initialTransform(u0, v0)](#Solver+initialTransform) ⇒ <code>Vector3</code>
     * [.solve(u0, v0, count)](#Solver+solve) ⇒ <code>Array</code>
+    * [.trajectory(u0, v0, count, origin)](#Solver+trajectory) ⇒ <code>Trajectory</code> \| <code>BufferTrajectory</code>
 
 <a name="new_Solver_new"></a>
 
-### new Solver(field, step)
+### new Solver(field, dt)
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| field | <code>function</code> |  | Javascript function representing the output of the f(., .) function. |
-| step | <code>Number</code> | <code>1</code> | Constant time step between two solving instant. |
+| field | <code>function</code> |  | Javascript function representing the output of the f() function. |
+| dt | <code>number</code> | <code>1</code> | Constant time dt between two solving instant. |
 
-<a name="Solver+eulerStep"></a>
+<a name="Solver+step"></a>
 
-### solver.eulerStep(cur, prev, t) ⇒ <code>Vector3</code>
+### solver.step(cur, prev, t) ⇒ <code>Vector3</code>
 **Kind**: instance method of [<code>Solver</code>](#Solver)  
 **Returns**: <code>Vector3</code> - value of next state vector from ODE  
 **Brief**: Get the next approximation value of ODE  
@@ -63,7 +57,7 @@ as a real number
 | --- | --- | --- |
 | cur | <code>Vector3</code> | current state vector |
 | prev | <code>Vector3</code> | previous state vector |
-| t | <code>Vector3</code> | current duration |
+| t | <code>number</code> | current duration |
 
 <a name="Solver+initialTransform"></a>
 
@@ -85,39 +79,54 @@ you give initial position and position right after initial instant.
 ### solver.solve(u0, v0, count) ⇒ <code>Array</code>
 **Kind**: instance method of [<code>Solver</code>](#Solver)  
 **Returns**: <code>Array</code> - array containing successive solutions of ODE as Vector3  
-**Brief**: Solve a given number of steps of ODE  
-**Details**:   
+**Brief**: Solve ODE with speed and position initial condition  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | u0 | <code>Vector3</code> | initial position |
 | v0 | <code>Vector3</code> | initial speed |
-| count | <code>number</code> |  |
+| count | <code>number</code> | number of steps to solve |
+
+<a name="Solver+trajectory"></a>
+
+### solver.trajectory(u0, v0, count, origin) ⇒ <code>Trajectory</code> \| <code>BufferTrajectory</code>
+**Kind**: instance method of [<code>Solver</code>](#Solver)  
+**Returns**: <code>Trajectory</code> \| <code>BufferTrajectory</code> - reference to `trajectory`  
+**Brief**: Solve ODE and get trajectory  
+**Details**: All the vectors will have the same origin  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u0 | <code>Vector3</code> | initial position |
+| v0 | <code>Vector3</code> | initial speed |
+| count | <code>number</code> | number of steps to solve |
+| origin | <code>Vector3</code> | origin to set for all point pairs |
 
 <a name="Solver"></a>
 
 ## Solver
 **Kind**: global class  
-**Brief**: Construct a Solver with a given field and step  
+**Brief**: Construct a Solver with a given field and dt  
 
 * [Solver](#Solver)
-    * [new Solver(field, step)](#new_Solver_new)
-    * [.eulerStep(cur, prev, t)](#Solver+eulerStep) ⇒ <code>Vector3</code>
+    * [new Solver(field, dt)](#new_Solver_new)
+    * [.step(cur, prev, t)](#Solver+step) ⇒ <code>Vector3</code>
     * [.initialTransform(u0, v0)](#Solver+initialTransform) ⇒ <code>Vector3</code>
     * [.solve(u0, v0, count)](#Solver+solve) ⇒ <code>Array</code>
+    * [.trajectory(u0, v0, count, origin)](#Solver+trajectory) ⇒ <code>Trajectory</code> \| <code>BufferTrajectory</code>
 
 <a name="new_Solver_new"></a>
 
-### new Solver(field, step)
+### new Solver(field, dt)
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| field | <code>function</code> |  | Javascript function representing the output of the f(., .) function. |
-| step | <code>Number</code> | <code>1</code> | Constant time step between two solving instant. |
+| field | <code>function</code> |  | Javascript function representing the output of the f() function. |
+| dt | <code>number</code> | <code>1</code> | Constant time dt between two solving instant. |
 
-<a name="Solver+eulerStep"></a>
+<a name="Solver+step"></a>
 
-### solver.eulerStep(cur, prev, t) ⇒ <code>Vector3</code>
+### solver.step(cur, prev, t) ⇒ <code>Vector3</code>
 **Kind**: instance method of [<code>Solver</code>](#Solver)  
 **Returns**: <code>Vector3</code> - value of next state vector from ODE  
 **Brief**: Get the next approximation value of ODE  
@@ -127,7 +136,7 @@ you give initial position and position right after initial instant.
 | --- | --- | --- |
 | cur | <code>Vector3</code> | current state vector |
 | prev | <code>Vector3</code> | previous state vector |
-| t | <code>Vector3</code> | current duration |
+| t | <code>number</code> | current duration |
 
 <a name="Solver+initialTransform"></a>
 
@@ -149,12 +158,26 @@ you give initial position and position right after initial instant.
 ### solver.solve(u0, v0, count) ⇒ <code>Array</code>
 **Kind**: instance method of [<code>Solver</code>](#Solver)  
 **Returns**: <code>Array</code> - array containing successive solutions of ODE as Vector3  
-**Brief**: Solve a given number of steps of ODE  
-**Details**:   
+**Brief**: Solve ODE with speed and position initial condition  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | u0 | <code>Vector3</code> | initial position |
 | v0 | <code>Vector3</code> | initial speed |
-| count | <code>number</code> |  |
+| count | <code>number</code> | number of steps to solve |
+
+<a name="Solver+trajectory"></a>
+
+### solver.trajectory(u0, v0, count, origin) ⇒ <code>Trajectory</code> \| <code>BufferTrajectory</code>
+**Kind**: instance method of [<code>Solver</code>](#Solver)  
+**Returns**: <code>Trajectory</code> \| <code>BufferTrajectory</code> - reference to `trajectory`  
+**Brief**: Solve ODE and get trajectory  
+**Details**: All the vectors will have the same origin  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u0 | <code>Vector3</code> | initial position |
+| v0 | <code>Vector3</code> | initial speed |
+| count | <code>number</code> | number of steps to solve |
+| origin | <code>Vector3</code> | origin to set for all point pairs |
 
