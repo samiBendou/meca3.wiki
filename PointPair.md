@@ -1,62 +1,45 @@
-## Classes
-
-<dl>
-<dt><a href="#PointPair">PointPair</a></dt>
-<dd></dd>
-<dt><a href="#PointPair">PointPair</a></dt>
-<dd></dd>
-</dl>
-
 <a name="PointPair"></a>
 
 ## PointPair
 **Kind**: global class  
-**Date**: 09/05/2019  
-**Brief**: Represents a couple of points  
-**Details**: A PointPair can be represented as a pair of points, the observer and the mobile.
-Each point is represented by a Vector3.
+**Brief**: couple of points  
+**Details**: `PointPair` class represents a pair of point, the _observer_ and the _mobile_.
 
-The origin object is the absolute position of the observer of the trajectory.
-The vector object is the absolute position of the mobile of the trajectory.
+Construct a point pair by giving position of the observer and the mobile as `Vector3`.
 
-PointPair class is designed to perform geometrical transformation on the segment joining the two points.
+#### Features
 
-PointPair class allows to manipulate relative coordinates of the mobile using the .relative property.  
-**Author**: samiBendou sbdh75@gmail.com  
+- Perform **geometrical transformation** on the segment joining the two points.
+
+- Manipulate **relative coordinates** of the mobile.  
+**Author**: samiBendou  
 **Properties**
 
 | Name | Type | Description |
 | --- | --- | --- |
+| vector | <code>Vector3</code> | absolute coordinates of the mobile |
+| origin | <code>Vector3</code> | absolute coordinates the observer |
 | relative | <code>Vector3</code> | relative coordinates of the mobile |
-| length | <code>number</code> | distance between the two points. When the length is changed, only the mobile position is changed. |
+| length | <code>number</code> | length distance between the mobile and the observer |
 
 
 * [PointPair](#PointPair)
-    * [new PointPair(vector, origin)](#new_PointPair_new)
     * _instance_
         * [.translate(vector)](#PointPair+translate) ⇒ [<code>PointPair</code>](#PointPair)
         * [.homothetic(scalar)](#PointPair+homothetic) ⇒ [<code>PointPair</code>](#PointPair)
         * [.transform(matrix)](#PointPair+transform) ⇒ [<code>PointPair</code>](#PointPair)
         * [.affine(matrix, vector)](#PointPair+affine) ⇒ [<code>PointPair</code>](#PointPair)
+        * [.isEqual(om)](#PointPair+isEqual) ⇒ <code>boolean</code>
     * _static_
         * [.zeros(u)](#PointPair.zeros) ⇒ [<code>PointPair</code>](#PointPair)
         * [.vect(u)](#PointPair.vect) ⇒ [<code>PointPair</code>](#PointPair)
-
-<a name="new_PointPair_new"></a>
-
-### new PointPair(vector, origin)
-
-| Param | Type | Description |
-| --- | --- | --- |
-| vector | <code>Vector3</code> | absolute coordinates of the mobile. |
-| origin | <code>Vector3</code> | absolute coordinates the origin point. |
 
 <a name="PointPair+translate"></a>
 
 ### pointPair.translate(vector) ⇒ [<code>PointPair</code>](#PointPair)
 **Kind**: instance method of [<code>PointPair</code>](#PointPair)  
 **Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
-**Brief**: Translate a point pair  
+**Brief**: translation a point pair  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -67,20 +50,19 @@ PointPair class allows to manipulate relative coordinates of the mobile using th
 ### pointPair.homothetic(scalar) ⇒ [<code>PointPair</code>](#PointPair)
 **Kind**: instance method of [<code>PointPair</code>](#PointPair)  
 **Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
-**Brief**: Homothetic transformation of the point pair  
-**Details**: a homothetic transformation is a scalar multiplication of the
-of the two points contained in the point pair  
+**Brief**: homothetic transformation of a point pair  
+**Details**: Scalar multiplication of the of the two points by the ratio.  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| scalar | <code>Vector3</code> | translation vector |
+| scalar | <code>number</code> | ratio of transformation |
 
 <a name="PointPair+transform"></a>
 
 ### pointPair.transform(matrix) ⇒ [<code>PointPair</code>](#PointPair)
 **Kind**: instance method of [<code>PointPair</code>](#PointPair)  
 **Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
-**Brief**: Matrix transformation of the point pair  
+**Brief**: matrix transformation of the point pair  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -91,127 +73,44 @@ of the two points contained in the point pair
 ### pointPair.affine(matrix, vector) ⇒ [<code>PointPair</code>](#PointPair)
 **Kind**: instance method of [<code>PointPair</code>](#PointPair)  
 **Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
-**Brief**: Affine transfoËrmation of the point pair  
+**Brief**: affine transformation of the point pair  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | matrix | <code>Matrix3</code> | transformation matrix |
-| vector | <code>Matrix3</code> | translation vector |
-
-<a name="PointPair.zeros"></a>
-
-### PointPair.zeros(u) ⇒ [<code>PointPair</code>](#PointPair)
-**Kind**: static method of [<code>PointPair</code>](#PointPair)  
-**Returns**: [<code>PointPair</code>](#PointPair) - newly created point pair  
-**Brief**: point pair of length 0  
-
-| Param | Description |
-| --- | --- |
-| u | absolution position of the point pair |
-
-<a name="PointPair.vect"></a>
-
-### PointPair.vect(u) ⇒ [<code>PointPair</code>](#PointPair)
-**Kind**: static method of [<code>PointPair</code>](#PointPair)  
-**Returns**: [<code>PointPair</code>](#PointPair) - newly created point pair  
-**Brief**: point pair by providing the mobile only  
-**Details**: origin is set to 0. The point pair represents only a vector  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| u | <code>Vector3</code> | absolute position of the mobile |
-
-<a name="PointPair"></a>
-
-## PointPair
-**Kind**: global class  
-**Brief**: Construct a PointPair with given mobile and origin  
-
-* [PointPair](#PointPair)
-    * [new PointPair(vector, origin)](#new_PointPair_new)
-    * _instance_
-        * [.translate(vector)](#PointPair+translate) ⇒ [<code>PointPair</code>](#PointPair)
-        * [.homothetic(scalar)](#PointPair+homothetic) ⇒ [<code>PointPair</code>](#PointPair)
-        * [.transform(matrix)](#PointPair+transform) ⇒ [<code>PointPair</code>](#PointPair)
-        * [.affine(matrix, vector)](#PointPair+affine) ⇒ [<code>PointPair</code>](#PointPair)
-    * _static_
-        * [.zeros(u)](#PointPair.zeros) ⇒ [<code>PointPair</code>](#PointPair)
-        * [.vect(u)](#PointPair.vect) ⇒ [<code>PointPair</code>](#PointPair)
-
-<a name="new_PointPair_new"></a>
-
-### new PointPair(vector, origin)
-
-| Param | Type | Description |
-| --- | --- | --- |
-| vector | <code>Vector3</code> | absolute coordinates of the mobile. |
-| origin | <code>Vector3</code> | absolute coordinates the origin point. |
-
-<a name="PointPair+translate"></a>
-
-### pointPair.translate(vector) ⇒ [<code>PointPair</code>](#PointPair)
-**Kind**: instance method of [<code>PointPair</code>](#PointPair)  
-**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
-**Brief**: Translate a point pair  
-
-| Param | Type | Description |
-| --- | --- | --- |
 | vector | <code>Vector3</code> | translation vector |
 
-<a name="PointPair+homothetic"></a>
+<a name="PointPair+isEqual"></a>
 
-### pointPair.homothetic(scalar) ⇒ [<code>PointPair</code>](#PointPair)
+### pointPair.isEqual(om) ⇒ <code>boolean</code>
 **Kind**: instance method of [<code>PointPair</code>](#PointPair)  
-**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
-**Brief**: Homothetic transformation of the point pair  
-**Details**: a homothetic transformation is a scalar multiplication of the
-of the two points contained in the point pair  
+**Returns**: <code>boolean</code> - `true` if the point pairs are equal  
+**Brief**: equality between two point pairs  
+**Details**: Verifies if relatives position of mobile are equal.  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| scalar | <code>Vector3</code> | translation vector |
-
-<a name="PointPair+transform"></a>
-
-### pointPair.transform(matrix) ⇒ [<code>PointPair</code>](#PointPair)
-**Kind**: instance method of [<code>PointPair</code>](#PointPair)  
-**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
-**Brief**: Matrix transformation of the point pair  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| matrix | <code>Matrix3</code> | transformation matrix |
-
-<a name="PointPair+affine"></a>
-
-### pointPair.affine(matrix, vector) ⇒ [<code>PointPair</code>](#PointPair)
-**Kind**: instance method of [<code>PointPair</code>](#PointPair)  
-**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
-**Brief**: Affine transfoËrmation of the point pair  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| matrix | <code>Matrix3</code> | transformation matrix |
-| vector | <code>Matrix3</code> | translation vector |
+| om | [<code>PointPair</code>](#PointPair) | other point pair |
 
 <a name="PointPair.zeros"></a>
 
 ### PointPair.zeros(u) ⇒ [<code>PointPair</code>](#PointPair)
 **Kind**: static method of [<code>PointPair</code>](#PointPair)  
-**Returns**: [<code>PointPair</code>](#PointPair) - newly created point pair  
-**Brief**: point pair of length 0  
+**Returns**: [<code>PointPair</code>](#PointPair) - new instance of point pair  
+**Brief**: point pair of length `0`  
+**Details**: The observer can be located everywhere.  
 
-| Param | Description |
-| --- | --- |
-| u | absolution position of the point pair |
+| Param | Type | Description |
+| --- | --- | --- |
+| u | <code>Vector3</code> | absolution position of both the observer and mobile |
 
 <a name="PointPair.vect"></a>
 
 ### PointPair.vect(u) ⇒ [<code>PointPair</code>](#PointPair)
 **Kind**: static method of [<code>PointPair</code>](#PointPair)  
-**Returns**: [<code>PointPair</code>](#PointPair) - newly created point pair  
-**Brief**: point pair by providing the mobile only  
-**Details**: origin is set to 0. The point pair represents only a vector  
+**Returns**: [<code>PointPair</code>](#PointPair) - new instance of point pair  
+**Brief**: point pair by providing mobile's position only  
+**Details**: Observer's position is set to zero.  
 
 | Param | Type | Description |
 | --- | --- | --- |
