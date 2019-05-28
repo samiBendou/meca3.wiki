@@ -1,6 +1,6 @@
-## Welcome to meca3's wiki !
+## Welcome to meca3's wiki ! 
 
-You're in a safe place here !
+You're in a safe place here ! :smile:
 
 ### Main features
 
