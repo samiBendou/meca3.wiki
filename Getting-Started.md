@@ -84,6 +84,7 @@ The 3D space in this module can be represented in two ways, as a _vector space_ 
     let m = Matrix3.eye; // m = identity matrix
     console.log(m.x.x); // prints 1
     console.log(m.x.y); // prints 0
+    console.log(m.z.z); // prints 1
 ```
 
 Operations can be performed between `Matrix3` and `Vector3`.
@@ -107,7 +108,22 @@ console.log(u.theta); // outputs +pi/4
 
 ### Matrix algebra
 
-You can use `Matrix3` to perform algebraical operations.
+You can use `Matrix3` to perform algebraical operations on matrix.
+
+**Example**
+```js
+let m = Matrix3.ones; // m = matrix filled with ones
+console.log(m.prod(m).toString()); // prints a matrix filled with 3
+```
+
+Invert matrix and get determinant with constant time lightweight algorithms.
+
+**Example**
+```js
+let m = Matrix3.scal(7); // m = diagonal matrix filled with 7
+console.log(m.inv.toString()); // diagonal matrix filled with 1/7
+console.log(Matrix3.ones); // prints 0
+```
 
 ### Affine space
 
