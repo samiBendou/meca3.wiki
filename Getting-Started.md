@@ -1,6 +1,4 @@
-Welcome to this quick start guide. 
-
-## Basic concepts
+# Basic concepts
 
 Here we present the ideas to have in mind when coding with meca3 module.
 
@@ -62,14 +60,15 @@ u.r = 2; // u = (2 0 0)
 
 Theses properties are documented in as regular property. If nothing is specified, the property can be set and get.
 
-## 3D space representation
+# 3D space representation
 
 The 3D space in this module can be represented in two ways, as a _vector space_ and as an _affine space_.
 - As a vector space, a point is identified with coordinates of a `Vector3` in a basis
-- As an affine space, a point is identified with a pair of coordinates `PointPair` representing origin and point
+- As an affine space, a point is identified with a `PointPair` including the origin of the point
 
-### Vector space
+## Vector space
 
+### Components
 `Vector3` class uses by default cartesian coordinates to represent a vector.
 
 **Example**
@@ -97,6 +96,7 @@ console.log(m.map(u).toString()) // prints (1 1 1)
 ```
 
 ### Coordinates modes
+
 The `Vector3` can be represented in commons different coordinates modes such as cylindrical and spherical.
 
 **Example**
@@ -106,7 +106,31 @@ console.log(u.r); // outputs +sqrt(3)
 console.log(u.theta); // outputs +pi/4
 ```
 
-### Matrix algebra
+## Affine space
+
+### Representing a point
+
+The `PointPair` is a pair of `Vector3` objects representing the origin's and point's vectors. 
+
+**Example**
+```js
+let om = new PointPair(Vector3.zeros, Vector3.ez); // point (0 0 1) from origin (0 0 0)
+console.log(om.toString()); // prints the coordinates of the point and it's origin
+```
+
+### Geometrical operations
+
+Perform geometrical operations on the segment joining the origin and the point
+
+**Example**
+```js
+let om = PointPair.vect(Vector3.ey); // point (0 1 0) from origin (0 0 0)
+om.translate(Vector3.ex) // point (1 1 0) from origin (1 0 0)
+```
+
+## Matrix algebra
+
+### Algebraical operations
 
 You can use `Matrix3` to perform algebraical operations on matrix.
 
@@ -115,6 +139,8 @@ You can use `Matrix3` to perform algebraical operations on matrix.
 let m = Matrix3.ones; // m = matrix filled with ones
 console.log(m.prod(m).toString()); // prints a matrix filled with 3
 ```
+
+### Inversion
 
 Invert matrix and get determinant with constant time lightweight algorithms.
 
@@ -125,6 +151,7 @@ console.log(m.inv.toString()); // diagonal matrix filled with 1/7
 console.log(Matrix3.ones); // prints 0
 ```
 
-### Affine space
+## Trajectory
 
-The `PointPair` object allows to represent affine space objects.
+### Continuous representation
+
