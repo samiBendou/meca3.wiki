@@ -168,7 +168,7 @@ Get position the position of the point and duration at any given integer index `
 **Example**
 ```js
 let ex = Vector3.ex, ey = Vector3.ey, ez = Vector3.ez; // Vectors representing trajectory
-let trajectory = new Trajectory.discrete([ex, ey, ez]); // trajectory with fixed origin (0 0 0) and step 1
+let trajectory = Trajectory.discrete([ex, ey, ez]); // trajectory with fixed origin (0 0 0) and step 1
 console.log(trajectory.get(1)); // prints ey
 console.log(trajectory.duration(1)); // prints 1
 ```
@@ -182,7 +182,7 @@ Get position the position of the point and duration at any given curvilinear abs
 **Example**
 ```js
 let ex = Vector3.ex, ey = Vector3.ey, ez = Vector3.ez; // Vectors representing trajectory
-let trajectory = new Trajectory.discrete([ex, ey, ez]); // trajectory with fixed origin (0 0 0) and step 1
+let trajectory = Trajectory.discrete([ex, ey, ez]); // trajectory with fixed origin (0 0 0) and step 1
 console.log(trajectory.at(0.5)); // prints (ex + ey) / 2
 console.log(trajectory.t(0.5)); // prints 0.5
 ```
@@ -194,7 +194,7 @@ console.log(trajectory.t(0.5)); // prints 0.5
 The class `BufferTrajectory` represents a fixed size trajectory that can be updated.
 It's useful especially when animating trajectory with a renderer to limit the size of the trajectory.
 
-The `BufferTrajectory` is constructed from a `Trajectory` object but keep it's _size fixed_ by truncating or adding padding.
+The `BufferTrajectory` is constructed from a `Trajectory` object but keep it _size fixed_ by truncating or adding padding.
 
 **Example**
 ```js
@@ -203,4 +203,15 @@ let trajectory = new BufferTrajectory(2, Trajectory.discrete([ex, ey, ez])); // 
 trajectory.add(PointPair.vect(ez)); // trajectory = [ez, ez]
 ```
 
+### Variable steps
+
+A trajectory can have a variable step between positions.
+
+**Example**
+```js
+let ex = Vector3.ex, ey = Vector3.ey, ez = Vector3.ez; // Vectors representing trajectory
+let trajectory = Trajectory.discrete([ex, ey, ez], [0.5, 1]);
+console.log(trajectory.t(0.5)); // prints 0.25
+console.log(trajectory.t(1.5)); // prints 1.0
+```
 
