@@ -21,7 +21,7 @@ static methods as _generators_ of instances.
 **Example**
 ```js
     let u = Vector3.ex; // Creates a new Vector3 : (1 0 0)
-    console.log(u.toString()) // prints (1 0 0)
+    console.log(u.toString()); // prints (1 0 0)
 ```
 
 ### Object specification
@@ -30,14 +30,14 @@ static methods as _generators_ of instances.
 Each class provides a `.copy()` instance method that returns a `new` instance of the initial object.
 
 #### equality
-Each class provides a method named `.isEqual()` that compares two objects of the same class and return `true` when the two objects are equal in a mathematical meaning.
+Each class provides a method named `.isEqual()` that compares two objects of the same class and return `true` when the two objects are equal in a _mathematical meaning_.
 
 #### string interface
-The method `.toString()` returns a short string representing the object. The output is more concise than the output when directly printing the object.
+The method `.toString()` returns a short string representing the object. The output is _more concise_ than the output when directly printing the object.
 
 ### Operations chaining
 
-The object oriented structure allows to perform operations chaining
+The object oriented structure allows to perform operations chaining.
 
 **Example**
 ```js
@@ -46,7 +46,7 @@ The object oriented structure allows to perform operations chaining
 ```
 **Note :**  The first line does not change `v` or `w`.
 
-Some methods perform operations between object an object of the same type as the calling object.
+Some methods perform operations between object and return an object of the same type as the calling object.
 Theses methods store the result in `this` and return a reference to `this`. 
 You have manage copy manually in order to avoid to modify your instances intentionally.
 
@@ -64,33 +64,50 @@ Theses properties are documented in as regular property. If nothing is specified
 
 ## 3D space representation
 
+The 3D space in this module can be represented in two ways, as a _vector space_ and as an _affine space_.
+- As a vector space, a point is identified with coordinates of a `Vector3` in a basis
+- As an affine space, a point is identified with a pair of coordinates `PointPair` representing origin and point
+
 ### Vector space
 
-The `Matrix3` and `Vector3` classes are using a cartesian coordinates syntax to represent 3 dimensional euclidean space.
+`Vector3` class uses by default cartesian coordinates to represent a vector.
+
+**Example**
 ```js
     let u = Vector3.ex; // u = (1 0 0)
     u.y = 2; // u = (1 2 0)
-    
-    let m = Matrix3.eye; // m = identity matrix
-    m.x.x = 2; // m00 = 2
-    m.x.y = 2; // m01 = 2
-    m.y.x = 2; // m10 = 2
 ```
+`Matrix3` class also uses cartesian coordinates as components.
 
-The `Vector3` can be represented in commons different modes such as cylindrical and spherical.
+**Example**
 ```js
-let u = Vector3.ones;
-console.log(u.r); // outputs +sqrt(3), the norm of u
-console.log(u.theta); // outputs +pi/4, the angle between u and ex
-console.log(u.phi); // outputs +pi/4, the angle between u and ez
+    let m = Matrix3.eye; // m = identity matrix
+    console.log(m.x.x); // prints 1
+    console.log(m.x.y); // prints 0
 ```
 
 Operations can be performed between `Matrix3` and `Vector3`.
+
+**Example**
 ```js
 let m = Matrix3.ones; // m = matrix filled with ones
 let u = Vector3.ey; // u = (0 1 0)
-console.log(m.map(u).toString()) // outputs (1 1 1)
+console.log(m.map(u).toString()) // prints (1 1 1)
 ```
+
+### Coordinates modes
+The `Vector3` can be represented in commons different coordinates modes such as cylindrical and spherical.
+
+**Example**
+```js
+let u = Vector3.ones; // u = (1 1 1)
+console.log(u.r); // outputs +sqrt(3)
+console.log(u.theta); // outputs +pi/4
+```
+
+### Matrix algebra
+
+You can use `Matrix3` to perform algebraical operations.
 
 ### Affine space
 
