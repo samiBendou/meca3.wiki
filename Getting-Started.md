@@ -1,19 +1,3 @@
-# Getting Started
-
-### Structure of package
-
-The package has an object oriented structure as follows :
-
-https://www.lucidchart.com/documents/view/fc7489c5-a25e-426f-a0d8-7b27be15a3a5
-
-**Notes :** 
-- This diagram represents **only the main features** of the package.
-- Red relationships means that a strong reference is used.
-- Properties suffixed by `()` are Javascript **method property**
-
-Each class and method is documented within the code so you can precisely determine the
-inputs and outputs of a function.
-
 ### Object oriented syntax
 
 The object oriented structure allows to perform operations chaining with manual copy management.
