@@ -220,7 +220,7 @@ console.log(trajectory.t(1.5)); // prints 1.0
 The solver provides a ODE solving for the equation in the form **d2u/dt2 = f(u, t)** where **u** is a 3D vector and
 **f(u, t)** a smooth time dependent function.
 
-The solver uses Euler's explicit method to determine approximated solutions.
+The solver uses constant step Euler's explicit method to determine approximated solutions.
 
 ### General architecture
 
