@@ -27,7 +27,7 @@ The package has an object oriented structure that is detailed in this [UML class
 
 Each class of the module is documented here. The main features only are documented. 
 
-Take a look at the [getting started](https://github.com/samiBendou/meca3/wiki/Home/) page if you want a brief introduce to the module features.
+Take a look at the [getting started](https://github.com/samiBendou/meca3/wiki/Getting-Started/) page if you want a brief introduce to the module features.
 
 When it's said that features are _extended_ from another class that means that theses features behaves the same as in the initial class (eg. method inheritance). Thus theses are not  necessarily documented.
 
