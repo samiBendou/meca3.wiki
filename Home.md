@@ -1,6 +1,8 @@
-## Welcome to the meca3 wiki. You're in a safe place here !
+## Welcome to meca3's wiki !
 
 ### Basic concepts
+
+You're in a safe place here !
 
 meca3 is a mechanics framework. It **represents 3D** euclidean space and allows :
 
