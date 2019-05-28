@@ -27,7 +27,7 @@ The package has an object oriented structure that is detailed in this [UML class
 
 Here is contained the **documentation** of the module. Each class of the module is documented. The main features only are documented. 
 
-When it's said that features are _extended_ from another class that means that theses features are available and behaves the same as in the other class (eg. method inheritance). Thus theses are not 
+When it's said that features are _extended_ from another class that means that theses features are available and behaves the same as in the initial class (eg. method inheritance). Thus theses are not 
 necessarily documented.
 
 ### Motivations
