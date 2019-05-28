@@ -13,6 +13,33 @@ meca3 is a mechanics framework. It **represents 3D** euclidean space and allows 
 - **Manipulate trajectory** of mobile 
 - **Generate trajectory** from ODE solver
 
+
+### Install
+
+Install with the following command
+```
+npm install meca3
+```
+
+Use the provided modules with require
+```js
+const Vector3 = require("meca3").Vector3;
+```
+
+**Browser**: the module is compatible with browser. Install the module and import each file as follows
+```html
+<script src="path/to/meca3/Vector3.js"></script>
+```
+You can then use the modules in your browser js files.
+
+### Run unit tests
+Unit testing is performed using **mocha** and **chai** frameworks. 
+Install the framework and go to the test directory. Run the following command
+
+```
+npm test
+``` 
+
 ### Structure of package
 
 The package has an object oriented structure that is detailed in this [UML class diagram](https://www.lucidchart.com/documents/view/fc7489c5-a25e-426f-a0d8-7b27be15a3a5)
