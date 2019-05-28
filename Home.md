@@ -36,5 +36,5 @@ I found that there is a lot of physics engine written in Javascript but theses o
 
 I decided to find a way to do realistic physics in Javascript in a **performant** and **time saving** way
 
-So I write this module for 3D geometry and mechanics so I can do **point's mechanics** with an arbitrary realism.
+So I write this module for 3D geometry and mechanics so I can do **point's mechanics** with an arbitrarily realistic physics.
 
