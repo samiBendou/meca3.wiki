@@ -4,7 +4,7 @@ Welcome to the meca3 wiki. Here is contained the full documentation of the modul
 
 #### Motivations
 
-I have written this package because I founded myself repeating a lot of code related
+I have written this package because I found myself repeating a lot of code related
 to mechanics and 3D space manipulation, especially when doing 3D games and animations.
 
 I started to write linear algebra framework but it was very inefficient since Javascript
