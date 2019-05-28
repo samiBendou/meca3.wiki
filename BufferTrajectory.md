@@ -25,7 +25,7 @@ Construct a `BufferTrajectory` by giving the _size_ of the buffer and a base `Tr
 
 * [BufferTrajectory](#BufferTrajectory)
     * [.bufferize(trajectory)](#BufferTrajectory+bufferize) ⇒ [<code>BufferTrajectory</code>](#BufferTrajectory)
-    * [.add(pair, step)](#BufferTrajectory+add) ⇒ <code>Trajectory</code>
+    * [.add(pair, [step])](#BufferTrajectory+add) ⇒ <code>Trajectory</code>
 
 <a name="BufferTrajectory+bufferize"></a>
 
@@ -46,7 +46,7 @@ truncated and only the last elements of the trajectory are added.
 
 <a name="BufferTrajectory+add"></a>
 
-### bufferTrajectory.add(pair, step) ⇒ <code>Trajectory</code>
+### bufferTrajectory.add(pair, [step]) ⇒ <code>Trajectory</code>
 **Kind**: instance method of [<code>BufferTrajectory</code>](#BufferTrajectory)  
 **Returns**: <code>Trajectory</code> - reference to this  
 **Brief**: add a new point pair to the trajectory  
@@ -59,5 +59,5 @@ The value contained at `addIndex` is replaced when adding new points.
 | Param | Type | Description |
 | --- | --- | --- |
 | pair | <code>PointPair</code> | position point pair |
-| step | <code>number</code> \| <code>undefined</code> | time step elapsed between last position |
+| [step] | <code>number</code> | time step elapsed between last position |
 

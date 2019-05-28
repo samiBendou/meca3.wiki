@@ -1,6 +1,6 @@
 # Basic concepts
 
-Here we present the ideas to have in mind when coding with meca3 module.
+Here we present the ideas to have in mind when using meca3 module. 
 
 ### Conventions
 
@@ -151,7 +151,56 @@ console.log(m.inv.toString()); // diagonal matrix filled with 1/7
 console.log(Matrix3.ones); // prints 0
 ```
 
+# Trajectory and solving
+
 ## Trajectory
 
+`Trajectory` class describes the successive positions of a point in affine space.
+
+The class has the particularity that it also include the time step elapsed between each successive position.
+
+### Discrete representation
+
+The trajectory is represented in memory as an array of successive positions.
+
+Get position the position of the point and duration at any given integer index `i`.
+
+**Example**
+```js
+let ex = Vector3.ex, ey = Vector3.ey, ez = Vector3.ez; // Vectors representing trajectory
+let trajectory = new Trajectory.discrete([ex, ey, ez]); // trajectory with fixed origin (0 0 0) and step 1
+console.log(trajectory.get(1)); // prints ey
+console.log(trajectory.duration(1)); // prints 1
+```
+
 ### Continuous representation
+
+The discrete representation of the trajectory can be linearly interpolated to produced a continuous representation.
+
+Get position the position of the point and duration at any given curvilinear abscissa `s`.
+
+**Example**
+```js
+let ex = Vector3.ex, ey = Vector3.ey, ez = Vector3.ez; // Vectors representing trajectory
+let trajectory = new Trajectory.discrete([ex, ey, ez]); // trajectory with fixed origin (0 0 0) and step 1
+console.log(trajectory.at(0.5)); // prints (ex + ey) / 2
+console.log(trajectory.t(0.5)); // prints 0.5
+```
+
+**Note**: The curvilinear abscissa varies between `0` and the size of the trajectory.
+
+### Buffer trajectory
+
+The class `BufferTrajectory` represents a fixed size trajectory that can be updated.
+It's useful especially when animating trajectory with a renderer to limit the size of the trajectory.
+
+The `BufferTrajectory` is constructed from a `Trajectory` object but keep it's _size fixed_ by truncating or adding padding.
+
+**Example**
+```js
+let ex = Vector3.ex, ey = Vector3.ey, ez = Vector3.ez; // Vectors representing trajectory
+let trajectory = new BufferTrajectory(2, Trajectory.discrete([ex, ey, ez])); // Truncated trajectory [ey, ez]
+trajectory.add(PointPair.vect(ez)); // trajectory = [ez, ez]
+```
+
 

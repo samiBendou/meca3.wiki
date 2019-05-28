@@ -39,7 +39,7 @@ Will we use the notion of _curvilinear abscissa_ defined as real number `s` whic
         * [.t(s)](#Trajectory+t) ⇒ <code>number</code>
         * [.get(i)](#Trajectory+get) ⇒ <code>PointPair</code>
         * [.duration(i)](#Trajectory+duration) ⇒ <code>number</code>
-        * [.add(pair, step)](#Trajectory+add) ⇒ [<code>Trajectory</code>](#Trajectory)
+        * [.add(pair, [step])](#Trajectory+add) ⇒ [<code>Trajectory</code>](#Trajectory)
         * [.clear()](#Trajectory+clear) ⇒ [<code>Trajectory</code>](#Trajectory)
     * _static_
         * [.discrete(vectors, step, origin)](#Trajectory.discrete) ⇒ [<code>Trajectory</code>](#Trajectory)
@@ -92,7 +92,7 @@ Will we use the notion of _curvilinear abscissa_ defined as real number `s` whic
 
 <a name="Trajectory+add"></a>
 
-### trajectory.add(pair, step) ⇒ [<code>Trajectory</code>](#Trajectory)
+### trajectory.add(pair, [step]) ⇒ [<code>Trajectory</code>](#Trajectory)
 **Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
 **Returns**: [<code>Trajectory</code>](#Trajectory) - reference to this  
 **Brief**: add a new position to the trajectory  
@@ -101,7 +101,7 @@ Will we use the notion of _curvilinear abscissa_ defined as real number `s` whic
 | Param | Type | Description |
 | --- | --- | --- |
 | pair | <code>PointPair</code> | position of the mobile |
-| step | <code>number</code> \| <code>undefined</code> | time step elapsed since `last` position |
+| [step] | <code>number</code> | time step elapsed since `last` position |
 
 <a name="Trajectory+clear"></a>
 
