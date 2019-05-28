@@ -1,6 +1,4 @@
-# meca3 Wiki
-
-Welcome to the meca3 wiki. You're in a safe place here !
+## Welcome to the meca3 wiki. You're in a safe place here !
 
 ### Basic concepts
 
