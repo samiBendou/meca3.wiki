@@ -15,7 +15,7 @@ In all the code and documentation assume that :
 
 ### Object oriented syntax
 
-The module has an object-oriented syntax. Each class provides instance methods to perform _mathematical operations_ and 
+The module has an object-oriented syntax. Each class provides instance methods to perform _operations_ and 
 static methods as _generators_ of instances.
 
 **Example**
