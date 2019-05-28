@@ -13,12 +13,8 @@ Construct a `Vector3` **cartesian coordinates** `x`, `y`, `z`.
 
 - Compute the angle between two vector, the cross product and many other **geometrical operations**.
 
-- **Chain operations** with an **object syntax** eg. `u.add(v)`, eg. `u.add(v).mul(s)`.
-
 - Use cylindrical `r`, `theta`, `z` and spherical `rxy`, `theta`, `phi` coordinates
-with provided **setters and getters**.
-
-- Create vectors using **generators** in a Matlab-style syntax such as `ones`, `zeros`, ...  
+with provided **setters and getters**.  
 **Author**: samiBendou  
 **Properties**
 
