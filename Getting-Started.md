@@ -1,4 +1,4 @@
-Welcome to this quick starting guide. 
+Welcome to this quick start guide. 
 
 ## Basic concepts
 
