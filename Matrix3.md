@@ -34,14 +34,16 @@ eg. ` new Matrix3(1, 2, 3)` fills the first row `x` with `{x = 1, y = 2, z = 3}`
 
 * [Matrix3](#Matrix3)
     * _instance_
-        * [.trans](#Matrix3+trans) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.det](#Matrix3+det) ⇒ <code>number</code>
-        * [.inv](#Matrix3+inv) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.row(i)](#Matrix3+row) ⇒ <code>Vector3</code>
         * [.col(j)](#Matrix3+col) ⇒ <code>Vector3</code>
+        * [.set()](#Matrix3+set) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.trans()](#Matrix3+trans) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.prod(m)](#Matrix3+prod) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.map(u)](#Matrix3+map) ⇒ <code>Vector3</code>
-        * [.toArray()](#Matrix3+toArray) ⇒ <code>Array</code>
+        * [.inv()](#Matrix3+inv) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.to2D()](#Matrix3+to2D) ⇒ <code>Array</code>
+        * [.to1D()](#Matrix3+to1D) ⇒ <code>Array</code>
     * _static_
         * [.eye](#Matrix3.eye) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.scal(s)](#Matrix3.scal) ⇒ [<code>Matrix3</code>](#Matrix3)
@@ -52,28 +54,16 @@ eg. ` new Matrix3(1, 2, 3)` fills the first row `x` with `{x = 1, y = 2, z = 3}`
         * [.rotZ(theta)](#Matrix3.rotZ) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.makeRot()](#Matrix3.makeRot) ⇒ <code>function</code>
         * [.makeAffine(m, v)](#Matrix3.makeAffine) ⇒ <code>function</code>
-        * [.tens(u, v)](#Matrix3.tens) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.fromArray(arr)](#Matrix3.fromArray) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.tens(u, [v])](#Matrix3.tens) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.from2D(arr)](#Matrix3.from2D) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.from1D(arr)](#Matrix3.from1D) ⇒ [<code>Matrix3</code>](#Matrix3)
 
-<a name="Matrix3+trans"></a>
-
-### matrix3.trans ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: instance property of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of the transposed matrix  
-**Brief**: transpose the matrix  
 <a name="Matrix3+det"></a>
 
 ### matrix3.det ⇒ <code>number</code>
 **Kind**: instance property of [<code>Matrix3</code>](#Matrix3)  
 **Returns**: <code>number</code> - value of the determinant  
 **Brief**: determinant of a matrix  
-<a name="Matrix3+inv"></a>
-
-### matrix3.inv ⇒ [<code>Matrix3</code>](#Matrix3)
-**Kind**: instance property of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of the inverse matrix  
-**Brief**: inverse of a matrix  
-**Details**: returns a `NaN` matrix when the determinant is zero.  
 <a name="Matrix3+row"></a>
 
 ### matrix3.row(i) ⇒ <code>Vector3</code>
@@ -96,11 +86,23 @@ eg. ` new Matrix3(1, 2, 3)` fills the first row `x` with `{x = 1, y = 2, z = 3}`
 | --- | --- | --- |
 | j | <code>number</code> | index of the column to get |
 
+<a name="Matrix3+set"></a>
+
+### matrix3.set() ⇒ [<code>Matrix3</code>](#Matrix3)
+**Kind**: instance method of [<code>Matrix3</code>](#Matrix3)  
+**Returns**: [<code>Matrix3</code>](#Matrix3) - reference to `this`  
+**Brief**: sets the components of the matrix  
+<a name="Matrix3+trans"></a>
+
+### matrix3.trans() ⇒ [<code>Matrix3</code>](#Matrix3)
+**Kind**: instance method of [<code>Matrix3</code>](#Matrix3)  
+**Returns**: [<code>Matrix3</code>](#Matrix3) - reference to `this`  
+**Brief**: transpose the matrix  
 <a name="Matrix3+prod"></a>
 
 ### matrix3.prod(m) ⇒ [<code>Matrix3</code>](#Matrix3)
 **Kind**: instance method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: [<code>Matrix3</code>](#Matrix3) - value of the product  
+**Returns**: [<code>Matrix3</code>](#Matrix3) - reference to `this`  
 **Brief**: product between two matrix  
 
 | Param | Type | Description |
@@ -111,20 +113,33 @@ eg. ` new Matrix3(1, 2, 3)` fills the first row `x` with `{x = 1, y = 2, z = 3}`
 
 ### matrix3.map(u) ⇒ <code>Vector3</code>
 **Kind**: instance method of [<code>Matrix3</code>](#Matrix3)  
-**Returns**: <code>Vector3</code> - value of linear mapping  
+**Returns**: <code>Vector3</code> - reference to `u`  
 **Brief**: product between matrix and vector  
-**Details**: Also called linear mapping between matrix and vector.  
+**Details**: `u` contains the result of the product. Also called linear mapping between matrix and vector.  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | u | <code>Vector3</code> | vector to multiply |
 
-<a name="Matrix3+toArray"></a>
+<a name="Matrix3+inv"></a>
 
-### matrix3.toArray() ⇒ <code>Array</code>
+### matrix3.inv() ⇒ [<code>Matrix3</code>](#Matrix3)
+**Kind**: instance method of [<code>Matrix3</code>](#Matrix3)  
+**Returns**: [<code>Matrix3</code>](#Matrix3) - reference to this  
+**Brief**: inverse of a matrix  
+**Details**: returns a `NaN` matrix when the determinant is zero.  
+<a name="Matrix3+to2D"></a>
+
+### matrix3.to2D() ⇒ <code>Array</code>
 **Kind**: instance method of [<code>Matrix3</code>](#Matrix3)  
 **Returns**: <code>Array</code> - bi-dimensional array containing rows of the matrix  
-**Brief**: transform matrix to array  
+**Brief**: transform matrix to 2D array  
+<a name="Matrix3+to1D"></a>
+
+### matrix3.to1D() ⇒ <code>Array</code>
+**Kind**: instance method of [<code>Matrix3</code>](#Matrix3)  
+**Returns**: <code>Array</code> - array containing the components of the matrix ordered as rows  
+**Brief**: transform matrix 1D to array  
 <a name="Matrix3.eye"></a>
 
 ### Matrix3.eye ⇒ [<code>Matrix3</code>](#Matrix3)
@@ -226,7 +241,7 @@ eg. ` new Matrix3(1, 2, 3)` fills the first row `x` with `{x = 1, y = 2, z = 3}`
 
 <a name="Matrix3.tens"></a>
 
-### Matrix3.tens(u, v) ⇒ [<code>Matrix3</code>](#Matrix3)
+### Matrix3.tens(u, [v]) ⇒ [<code>Matrix3</code>](#Matrix3)
 **Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
 **Returns**: [<code>Matrix3</code>](#Matrix3) - value of the tensor product  
 **Brief**: tensor product of two vectors  
@@ -235,17 +250,29 @@ eg. ` new Matrix3(1, 2, 3)` fills the first row `x` with `{x = 1, y = 2, z = 3}`
 | Param | Type | Description |
 | --- | --- | --- |
 | u | <code>Vector3</code> | first vector to transform |
-| v | <code>Vector3</code> | second vector to transform |
+| [v] | <code>Vector3</code> | second vector to transform |
 
-<a name="Matrix3.fromArray"></a>
+<a name="Matrix3.from2D"></a>
 
-### Matrix3.fromArray(arr) ⇒ [<code>Matrix3</code>](#Matrix3)
+### Matrix3.from2D(arr) ⇒ [<code>Matrix3</code>](#Matrix3)
 **Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
 **Returns**: [<code>Matrix3</code>](#Matrix3) - new instance of matrix  
-**Brief**: creates a matrix with given array  
+**Brief**: creates a matrix with given 2D array  
 **Details**: The order of the rows in matrix is the same as in `arr` array  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | arr | <code>Array</code> | bi-dimensional array containing rows of the matrix |
+
+<a name="Matrix3.from1D"></a>
+
+### Matrix3.from1D(arr) ⇒ [<code>Matrix3</code>](#Matrix3)
+**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
+**Returns**: [<code>Matrix3</code>](#Matrix3) - new instance of matrix  
+**Brief**: creates a matrix with given 1D array  
+**Details**: The order of the rows in matrix is the same as in `arr` array  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| arr | <code>Array</code> | array containing the components of the matrix ordered as rows |
 

@@ -38,11 +38,11 @@ Will we use the notion of _curvilinear abscissa_ defined as real number `s` whic
         * [.at(s)](#Trajectory+at) ⇒ <code>PointPair</code>
         * [.t(s)](#Trajectory+t) ⇒ <code>number</code>
         * [.get(i)](#Trajectory+get) ⇒ <code>PointPair</code>
-        * [.duration(i)](#Trajectory+duration) ⇒ <code>number</code>
-        * [.add(pair, [step])](#Trajectory+add) ⇒ [<code>Trajectory</code>](#Trajectory)
+        * [.duration([i])](#Trajectory+duration) ⇒ <code>number</code>
+        * [.add(pair, [dt])](#Trajectory+add) ⇒ [<code>Trajectory</code>](#Trajectory)
         * [.clear()](#Trajectory+clear) ⇒ [<code>Trajectory</code>](#Trajectory)
     * _static_
-        * [.discrete(vectors, step, origin)](#Trajectory.discrete) ⇒ [<code>Trajectory</code>](#Trajectory)
+        * [.discrete(vectors, dt, origin)](#Trajectory.discrete) ⇒ [<code>Trajectory</code>](#Trajectory)
 
 <a name="Trajectory+at"></a>
 
@@ -80,7 +80,7 @@ Will we use the notion of _curvilinear abscissa_ defined as real number `s` whic
 
 <a name="Trajectory+duration"></a>
 
-### trajectory.duration(i) ⇒ <code>number</code>
+### trajectory.duration([i]) ⇒ <code>number</code>
 **Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
 **Returns**: <code>number</code> - value of duration at index `i`  
 **Brief**: duration at integer index  
@@ -88,31 +88,31 @@ Will we use the notion of _curvilinear abscissa_ defined as real number `s` whic
 
 | Param | Type | Description |
 | --- | --- | --- |
-| i | <code>number</code> | number of samples to count |
+| [i] | <code>number</code> | number of samples to count |
 
 <a name="Trajectory+add"></a>
 
-### trajectory.add(pair, [step]) ⇒ [<code>Trajectory</code>](#Trajectory)
+### trajectory.add(pair, [dt]) ⇒ [<code>Trajectory</code>](#Trajectory)
 **Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: [<code>Trajectory</code>](#Trajectory) - reference to this  
+**Returns**: [<code>Trajectory</code>](#Trajectory) - reference to `this`  
 **Brief**: add a new position to the trajectory  
-**Details**: If you let `step` undefined, then the method will take the last added step if it exists.  
+**Details**: If you let `dt` undefined, then the method will take the last added step if it exists.  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | pair | <code>PointPair</code> | position of the mobile |
-| [step] | <code>number</code> | time step elapsed since `last` position |
+| [dt] | <code>number</code> | time step elapsed since `last` position |
 
 <a name="Trajectory+clear"></a>
 
 ### trajectory.clear() ⇒ [<code>Trajectory</code>](#Trajectory)
 **Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: [<code>Trajectory</code>](#Trajectory) - reference to this  
+**Returns**: [<code>Trajectory</code>](#Trajectory) - reference to `this`  
 **Brief**: clears the trajectory  
 **Details**: Removes all pairs and steps.  
 <a name="Trajectory.discrete"></a>
 
-### Trajectory.discrete(vectors, step, origin) ⇒ [<code>Trajectory</code>](#Trajectory)
+### Trajectory.discrete(vectors, dt, origin) ⇒ [<code>Trajectory</code>](#Trajectory)
 **Kind**: static method of [<code>Trajectory</code>](#Trajectory)  
 **Returns**: [<code>Trajectory</code>](#Trajectory) - new instance of trajectory  
 **Brief**: trajectory from array of position vectors  
@@ -121,6 +121,6 @@ Will we use the notion of _curvilinear abscissa_ defined as real number `s` whic
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
 | vectors | <code>Array</code> |  | successive positions of the mobile as `Vector3` |
-| step | <code>Array</code> \| <code>number</code> | <code>1</code> | time step between each position |
+| dt | <code>Array</code> \| <code>number</code> | <code>1</code> | time step between each position |
 | origin | <code>Vector3</code> |  | observer's position |
 

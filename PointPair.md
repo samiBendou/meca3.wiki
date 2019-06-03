@@ -38,7 +38,7 @@ Construct a point pair by giving position of the observer and the mobile as `Vec
 
 ### pointPair.translate(vector) ⇒ [<code>PointPair</code>](#PointPair)
 **Kind**: instance method of [<code>PointPair</code>](#PointPair)  
-**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
+**Returns**: [<code>PointPair</code>](#PointPair) - reference to `this`  
 **Brief**: translation a point pair  
 
 | Param | Type | Description |
@@ -49,7 +49,7 @@ Construct a point pair by giving position of the observer and the mobile as `Vec
 
 ### pointPair.homothetic(scalar) ⇒ [<code>PointPair</code>](#PointPair)
 **Kind**: instance method of [<code>PointPair</code>](#PointPair)  
-**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
+**Returns**: [<code>PointPair</code>](#PointPair) - reference to `this`  
 **Brief**: homothetic transformation of a point pair  
 **Details**: Scalar multiplication of the of the two points by the ratio.  
 
@@ -61,7 +61,7 @@ Construct a point pair by giving position of the observer and the mobile as `Vec
 
 ### pointPair.transform(matrix) ⇒ [<code>PointPair</code>](#PointPair)
 **Kind**: instance method of [<code>PointPair</code>](#PointPair)  
-**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
+**Returns**: [<code>PointPair</code>](#PointPair) - reference to `this`  
 **Brief**: matrix transformation of the point pair  
 
 | Param | Type | Description |
@@ -72,7 +72,7 @@ Construct a point pair by giving position of the observer and the mobile as `Vec
 
 ### pointPair.affine(matrix, vector) ⇒ [<code>PointPair</code>](#PointPair)
 **Kind**: instance method of [<code>PointPair</code>](#PointPair)  
-**Returns**: [<code>PointPair</code>](#PointPair) - reference to this  
+**Returns**: [<code>PointPair</code>](#PointPair) - reference to `this`  
 **Brief**: affine transformation of the point pair  
 
 | Param | Type | Description |

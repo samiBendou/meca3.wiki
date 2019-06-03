@@ -31,11 +31,13 @@ with provided **setters and getters**.
 
 * [Vector3](#Vector3)
     * _instance_
-        * [.opp](#Vector3+opp) ⇒ [<code>Vector3</code>](#Vector3)
-        * [.setRThetaPhi()](#Vector3+setRThetaPhi)
-        * [.fill(s)](#Vector3+fill)
+        * [.setXYZ()](#Vector3+setXYZ) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.setRThetaZ()](#Vector3+setRThetaZ) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.setRThetaPhi()](#Vector3+setRThetaPhi) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.fill(s)](#Vector3+fill) ⇒ [<code>Vector3</code>](#Vector3)
         * [.add(u)](#Vector3+add) ⇒ [<code>Vector3</code>](#Vector3)
         * [.sub(u)](#Vector3+sub) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.opp()](#Vector3+opp) ⇒ [<code>Vector3</code>](#Vector3)
         * [.mul(s)](#Vector3+mul) ⇒ [<code>Vector3</code>](#Vector3)
         * [.div(s)](#Vector3+div) ⇒ [<code>Vector3</code>](#Vector3)
         * [.scal(u)](#Vector3+scal) ⇒ <code>number</code>
@@ -48,7 +50,7 @@ with provided **setters and getters**.
         * [.copy()](#Vector3+copy) ⇒ [<code>Vector3</code>](#Vector3)
         * [.isEqual(u)](#Vector3+isEqual) ⇒ <code>boolean</code>
         * [.isZero()](#Vector3+isZero) ⇒ <code>boolean</code>
-        * [.toArray()](#Vector3+toArray) ⇒ <code>Array</code>
+        * [.to1D()](#Vector3+to1D) ⇒ <code>Array</code>
     * _static_
         * [.zeros](#Vector3.zeros) ⇒ [<code>Vector3</code>](#Vector3)
         * [.ones](#Vector3.ones) ⇒ [<code>Vector3</code>](#Vector3)
@@ -57,27 +59,47 @@ with provided **setters and getters**.
         * [.ez](#Vector3.ez) ⇒ [<code>Vector3</code>](#Vector3)
         * [.scal(s)](#Vector3.scal) ⇒ [<code>Vector3</code>](#Vector3)
         * [.e(k)](#Vector3.e) ⇒ [<code>Vector3</code>](#Vector3)
-        * [.sum(vectors)](#Vector3.sum) ⇒ [<code>Vector3</code>](#Vector3)
-        * [.comb(scalars, vectors)](#Vector3.comb) ⇒ [<code>Vector3</code>](#Vector3)
-        * [.der(vectors, steps)](#Vector3.der) ⇒ <code>Array</code>
-        * [.fromArray(arr)](#Vector3.fromArray) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.er(u)](#Vector3.er) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.etheta(u)](#Vector3.etheta) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.ephi(u)](#Vector3.ephi) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.derivative(vectors, dt)](#Vector3.derivative) ⇒ <code>Array</code>
+        * [.from1D(arr)](#Vector3.from1D) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.cylindrical()](#Vector3.cylindrical) ⇒ [<code>Vector3</code>](#Vector3)
+        * [.spherical()](#Vector3.spherical) ⇒ [<code>Vector3</code>](#Vector3)
 
-<a name="Vector3+opp"></a>
+<a name="Vector3+setXYZ"></a>
 
-### vector3.opp ⇒ [<code>Vector3</code>](#Vector3)
-**Kind**: instance property of [<code>Vector3</code>](#Vector3)  
-**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
-**Brief**: opposite of the vector  
+### vector3.setXYZ() ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to `this`  
+**Brief**: sets cartesian coordinate of a vector  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| x | <code>number</code> | x cartesian coordinate |
+| y | <code>number</code> | y cartesian coordinate |
+| z | <code>number</code> | z cartesian coordinate |
+
+<a name="Vector3+setRThetaZ"></a>
+
+### vector3.setRThetaZ() ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to `this`  
+**Brief**: sets cylindrical coordinates  
+**Details**: Transforms cylindrical coordinates to cartesian coordinates.  
 <a name="Vector3+setRThetaPhi"></a>
 
-### vector3.setRThetaPhi()
+### vector3.setRThetaPhi() ⇒ [<code>Vector3</code>](#Vector3)
 **Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to `this`  
 **Brief**: sets spherical coordinates  
 **Details**: Transforms spherical coordinates to cartesian coordinates.  
 <a name="Vector3+fill"></a>
 
-### vector3.fill(s)
+### vector3.fill(s) ⇒ [<code>Vector3</code>](#Vector3)
 **Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to `this`  
 **Brief**: fills the vector with a single value  
 
 | Param | Type | Description |
@@ -88,7 +110,7 @@ with provided **setters and getters**.
 
 ### vector3.add(u) ⇒ [<code>Vector3</code>](#Vector3)
 **Kind**: instance method of [<code>Vector3</code>](#Vector3)  
-**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to `this`  
 **Brief**: addition between two vectors  
 
 | Param | Type | Description |
@@ -99,18 +121,24 @@ with provided **setters and getters**.
 
 ### vector3.sub(u) ⇒ [<code>Vector3</code>](#Vector3)
 **Kind**: instance method of [<code>Vector3</code>](#Vector3)  
-**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to `this`  
 **Brief**: subtraction between two vectors  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | u | [<code>Vector3</code>](#Vector3) | vector to subtract |
 
+<a name="Vector3+opp"></a>
+
+### vector3.opp() ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: instance method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to `this`  
+**Brief**: opposite of the vector  
 <a name="Vector3+mul"></a>
 
 ### vector3.mul(s) ⇒ [<code>Vector3</code>](#Vector3)
 **Kind**: instance method of [<code>Vector3</code>](#Vector3)  
-**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to `this`  
 **Brief**: scalar multiplication of the vector  
 
 | Param | Type | Description |
@@ -121,7 +149,7 @@ with provided **setters and getters**.
 
 ### vector3.div(s) ⇒ [<code>Vector3</code>](#Vector3)
 **Kind**: instance method of [<code>Vector3</code>](#Vector3)  
-**Returns**: [<code>Vector3</code>](#Vector3) - reference to this  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to `this`  
 **Brief**: scalar division of the vector  
 
 | Param | Type | Description |
@@ -143,7 +171,7 @@ with provided **setters and getters**.
 
 ### vector3.cross(u) ⇒ [<code>Vector3</code>](#Vector3)
 **Kind**: instance method of [<code>Vector3</code>](#Vector3)  
-**Returns**: [<code>Vector3</code>](#Vector3) - value of cross product  
+**Returns**: [<code>Vector3</code>](#Vector3) - reference to `this`  
 **Brief**: cross product of two vector  
 
 | Param | Type | Description |
@@ -228,9 +256,9 @@ with provided **setters and getters**.
 ### vector3.isZero() ⇒ <code>boolean</code>
 **Kind**: instance method of [<code>Vector3</code>](#Vector3)  
 **Returns**: <code>boolean</code> - `true` if vector is filled with zeros  
-<a name="Vector3+toArray"></a>
+<a name="Vector3+to1D"></a>
 
-### vector3.toArray() ⇒ <code>Array</code>
+### vector3.to1D() ⇒ <code>Array</code>
 **Kind**: instance method of [<code>Vector3</code>](#Vector3)  
 **Returns**: <code>Array</code> - value of the vector  
 **Brief**: transform vector to array  
@@ -283,32 +311,45 @@ with provided **setters and getters**.
 | --- | --- | --- |
 | k | <code>number</code> | order of the vector in basis |
 
-<a name="Vector3.sum"></a>
+<a name="Vector3.er"></a>
 
-### Vector3.sum(vectors) ⇒ [<code>Vector3</code>](#Vector3)
+### Vector3.er(u) ⇒ [<code>Vector3</code>](#Vector3)
 **Kind**: static method of [<code>Vector3</code>](#Vector3)  
-**Returns**: [<code>Vector3</code>](#Vector3) - value of the sum  
-**Brief**: sums vectors in array  
+**Returns**: [<code>Vector3</code>](#Vector3) - value of the radial vector  
+**Brief**: radial vector of spherical basis  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| vectors | <code>Array</code> | array of `Vector3` |
+| u | [<code>Vector3</code>](#Vector3) | position of local basis from origin |
 
-<a name="Vector3.comb"></a>
+<a name="Vector3.etheta"></a>
 
-### Vector3.comb(scalars, vectors) ⇒ [<code>Vector3</code>](#Vector3)
+### Vector3.etheta(u) ⇒ [<code>Vector3</code>](#Vector3)
 **Kind**: static method of [<code>Vector3</code>](#Vector3)  
-**Returns**: [<code>Vector3</code>](#Vector3) - value of linear combination  
-**Brief**: linear combination of vectors in array  
+**Returns**: [<code>Vector3</code>](#Vector3) - value of the prograde vector  
+**Brief**: prograde vector of spherical basis  
+**Details**: Prograde vector is perpendicular to the radial vector and oriented in the positive `theta` direction.
+Note that this vector also correspond to the prograde vector of cylindrical basis.  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| scalars | <code>Array</code> | array of numbers |
-| vectors | <code>Array</code> | array of `Vector3` |
+| u | [<code>Vector3</code>](#Vector3) | position of local basis from origin |
 
-<a name="Vector3.der"></a>
+<a name="Vector3.ephi"></a>
 
-### Vector3.der(vectors, steps) ⇒ <code>Array</code>
+### Vector3.ephi(u) ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - value of the normal vector  
+**Brief**: normal vector of spherical basis  
+**Details**: Normal vector is perpendicular to the radial vector and oriented in the positive `phi` direction.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | [<code>Vector3</code>](#Vector3) | position of local basis from origin |
+
+<a name="Vector3.derivative"></a>
+
+### Vector3.derivative(vectors, dt) ⇒ <code>Array</code>
 **Kind**: static method of [<code>Vector3</code>](#Vector3)  
 **Returns**: <code>Array</code> - array of `Vector` representing the value of the derivative  
 **Brief**: derivative of an array of vector with given steps  
@@ -318,14 +359,14 @@ If the original array is of size `N`, than the derivative is of size `N - 1`.
 The derivative is approximated according using the given steps between
 each value and using lower bound approximation.  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| vectors | <code>Array</code> | array of `Vector3` to process |
-| steps | <code>Array</code> | array of numbers representing steps between Vector3 |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| vectors | <code>Array</code> |  | array of `Vector3` to process |
+| dt | <code>Array</code> \| <code>number</code> | <code>1</code> | array of numbers representing steps between Vector3 |
 
-<a name="Vector3.fromArray"></a>
+<a name="Vector3.from1D"></a>
 
-### Vector3.fromArray(arr) ⇒ [<code>Vector3</code>](#Vector3)
+### Vector3.from1D(arr) ⇒ [<code>Vector3</code>](#Vector3)
 **Kind**: static method of [<code>Vector3</code>](#Vector3)  
 **Returns**: [<code>Vector3</code>](#Vector3) - new instance of vector  
 **Brief**: create a vector with given array  
@@ -335,3 +376,15 @@ each value and using lower bound approximation.
 | --- | --- | --- |
 | arr | <code>Array</code> | array containing cartesian coordinates |
 
+<a name="Vector3.cylindrical"></a>
+
+### Vector3.cylindrical() ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - new instance of vector  
+**Brief**: create a vector with given cylindrical coordinates  
+<a name="Vector3.spherical"></a>
+
+### Vector3.spherical() ⇒ [<code>Vector3</code>](#Vector3)
+**Kind**: static method of [<code>Vector3</code>](#Vector3)  
+**Returns**: [<code>Vector3</code>](#Vector3) - new instance of vector  
+**Brief**: create a vector with given spherical coordinates  
