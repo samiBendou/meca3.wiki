@@ -25,7 +25,7 @@ with provided **setters and getters**.
 | z | <code>number</code> | z cartesian coordinate |
 | r | <code>number</code> | r spherical coordinate |
 | rxy | <code>number</code> | r cylindrical coordinate |
-| theta | <code>number</code> | angle formed with `ex` in radians |
+| theta | <code>number</code> | counterclockwise angle formed with `ex` in radians |
 | phi | <code>number</code> | angle formed with  `ez` in radians |
 
 
