@@ -40,16 +40,6 @@ Install the framework and go to the test directory. Run the following command
 npm test
 ``` 
 
-### Structure of package
-
-The package has an object oriented structure that is detailed in this [UML class diagram](https://www.lucidchart.com/documents/view/fc7489c5-a25e-426f-a0d8-7b27be15a3a5)
-
-**Notes** 
-- This diagram represents **only the main features** of the package.
-- Red relationships means that a strong reference is used.
-- Properties suffixed by `()` are Javascript **method property**
-- The classes in grey have not been yet implemented
-
 ### Documentation
 
 Each class of the module is documented here. The main features only are documented. 
@@ -57,12 +47,3 @@ Each class of the module is documented here. The main features only are document
 Take a look at the [getting started](https://github.com/samiBendou/meca3/wiki/Getting-Started/) page if you want a brief introduce to the module features.
 
 When it's said that features are _extended_ from another class that means that theses features behaves the same as in the initial class (eg. method inheritance). Thus theses are not  necessarily documented.
-
-### Motivations
-
-I found that there is a lot of physics engine written in Javascript but theses ones does not fit real word physics.
-
-I decided to find a way to do realistic physics in Javascript in a **performant** and **time saving** way
-
-So I write this module for 3D geometry and mechanics so I can do **point's mechanics** with an arbitrarily realistic physics.
-
