@@ -227,14 +227,14 @@ console.log(trajectory.t(1.5)); // prints 1.0
 
 ## Solve
 
-The solver provides a ODE solving for the equation in the form **d2u/dt2 = f(u, t)** where **u** is a 3D vector and
+The `Solver` class provides an ODE solver for the equation in the form **d2u/dt2 = f(u, t)** where **u** is a 3D vector and
 **f(u, t)** a smooth time dependent function.
 
 The solver uses constant step Euler's explicit method to determine approximated solutions.
 
 ### General architecture
 
-The solver integrates the function **f** as a member. You have to specify it at the construction of a `Solver`.
+`Solver` objects have function **f** as member. You have to specify it at the construction of a `Solver` by giving a Javascript function taking a `Vector3` and a `number` as parameter and returning a `Vector3`.
 
 **Example**
 ```js
@@ -249,7 +249,7 @@ let solver = new Solver(field, 0.5); // solver for field with step 0.5
 
 ### Step by step
 
-The `Solver` class allows to determine solutions step by step.
+The `Solver` class allows to determine solutions step by step. Pass the two last values of solution of ODE and get the next one.
 
 **Example**
 ```js
@@ -258,13 +258,23 @@ let u1 = Vector3.ex.mul(2);
 console.log(solver.step(u1, u0)); // prints u2
 ```
 
+You can also add the solution directly to the buffer trajectory.
+
+**Example**
+```js
+console.log(solver.buffer(trajectory));
+```
+
+the solution is computed from the two last values contained in trajectory.
+
 ### Global solving
 
-The `Solver` class allows to perform a given number of steps.
+The `Solver` class allows to solve a determine a given number of iterations of solution or iterations of solution until a final instant.
 
 **Example**
 ```js
 let u0 = Vector3.ex;
 let v0 = Vector3.zeros;
 console.log(solver.solve(u0, v0, 5)); // prints [u0, u1, u2, u3, u4]
+console.log(solver.solveMax(u0, v0, 6)); // prints [u0, u1, ...] until tk > tmax = 6
 ```
