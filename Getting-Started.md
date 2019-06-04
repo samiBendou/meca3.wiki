@@ -11,6 +11,16 @@ In all the code and documentation assume that :
 - `j` will always name a column index
 - `s` will always name a real number
 
+### Structure of package
+
+The package has an object oriented structure that is detailed in this [UML class diagram](https://www.lucidchart.com/documents/view/fc7489c5-a25e-426f-a0d8-7b27be15a3a5)
+
+**Notes** 
+- This diagram represents **only the main features** of the package.
+- Red relationships means that a strong reference is used.
+- Properties suffixed by `()` are Javascript **method property**
+- The classes in grey have not been yet implemented
+
 ### Object oriented syntax
 
 The module has an object-oriented syntax. Each class provides instance methods to perform _operations_ and 
