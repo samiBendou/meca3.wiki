@@ -6,7 +6,7 @@ Here we present the ideas to have in mind when using meca3 module.
 
 In all the code and documentation assume that :
 - `u`, `v`, `w` will always name a `Vector3`
-- `m` will always name a `Matrix3`
+- `m`, `a`, `b`, `c` will always name a `Matrix3`
 - `i` will always name a row index
 - `j` will always name a column index
 - `s` will always name a real number
@@ -161,15 +161,13 @@ console.log(m.inv.toString()); // diagonal matrix filled with 1/7
 console.log(Matrix3.ones); // prints 0
 ```
 
-# Trajectory and solving
-
-## Trajectory
+# Trajectory
 
 `Trajectory` class describes the successive positions of a point in affine space.
 
 The class has the particularity that it also include the time step elapsed between each successive position.
 
-### Discrete representation
+## Discrete representation
 
 The trajectory is represented in memory as an array of successive positions.
 
@@ -183,7 +181,7 @@ console.log(trajectory.get(1)); // prints ey
 console.log(trajectory.duration(1)); // prints 1
 ```
 
-### Continuous representation
+## Continuous representation
 
 The discrete representation of the trajectory can be linearly interpolated to produced a continuous representation.
 
@@ -199,7 +197,7 @@ console.log(trajectory.t(0.5)); // prints 0.5
 
 **Note**: The curvilinear abscissa varies between `0` and the size of the trajectory.
 
-### Buffer trajectory
+## Buffer trajectory
 
 The class `BufferTrajectory` represents a fixed size trajectory that can be updated.
 It's useful especially when animating trajectory with a renderer to limit the size of the trajectory.
@@ -213,7 +211,7 @@ let trajectory = new BufferTrajectory(2, Trajectory.discrete([ex, ey, ez])); // 
 trajectory.add(PointPair.vect(ez)); // trajectory = [ez, ez]
 ```
 
-### Variable steps
+## Variable steps
 
 A trajectory can have a variable step between positions.
 
@@ -225,14 +223,14 @@ console.log(trajectory.t(0.5)); // prints 0.25
 console.log(trajectory.t(1.5)); // prints 1.0
 ```
 
-## Solve
+# Solve
 
 The `Solver` class provides an ODE solver for the equation in the form **d2u/dt2 = f(u, t)** where **u** is a 3D vector and
 **f(u, t)** a smooth time dependent function.
 
 The solver uses constant step Euler's explicit method to determine approximated solutions.
 
-### General architecture
+## General architecture
 
 `Solver` objects have function **f** as member. You have to specify it at the construction of a `Solver` by giving a Javascript function taking a `Vector3` and a `number` as parameter and returning a `Vector3`.
 
@@ -247,7 +245,7 @@ let field = function(u) {
 let solver = new Solver(field, 0.5); // solver for field with step 0.5
 ```
 
-### Step by step
+## Step by step
 
 The `Solver` class allows to determine solutions step by step. Pass the two last values of solution of ODE and get the next one.
 
@@ -267,7 +265,7 @@ console.log(solver.buffer(trajectory));
 
 the solution is computed from the two last values contained in trajectory.
 
-### Global solving
+## Global solving
 
 The `Solver` class allows to solve a determine a given number of iterations of solution or iterations of solution until a final instant.
 
