@@ -17,8 +17,8 @@ Construct a field by giving an array of points.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| points | <code>Array</code> | array of `Point` objects composing the system |
+| points | <code>Array</code> | non empty array of `Point` objects composing the system |
+| solver | <code>Solver</code> | solver used to represent the field |
 | frame | <code>Point</code> | point used as frame of other points |
 | bcenter | <code>Point</code> | barycenter of the points |
-| solver | <code>Solver</code> | solver used to represent the field |
 

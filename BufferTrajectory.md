@@ -24,8 +24,11 @@ Construct a `BufferTrajectory` by giving the _size_ of the buffer and a base `Tr
 
 
 * [BufferTrajectory](#BufferTrajectory)
-    * [.bufferize(trajectory)](#BufferTrajectory+bufferize) ⇒ [<code>BufferTrajectory</code>](#BufferTrajectory)
-    * [.add(pair, [dt])](#BufferTrajectory+add) ⇒ <code>Trajectory</code>
+    * _instance_
+        * [.bufferize(trajectory)](#BufferTrajectory+bufferize) ⇒ [<code>BufferTrajectory</code>](#BufferTrajectory)
+        * [.add(pair, [dt])](#BufferTrajectory+add) ⇒ <code>Trajectory</code>
+    * _static_
+        * [.discrete(positions, dt, [origin])](#BufferTrajectory.discrete) ⇒ <code>Trajectory</code>
 
 <a name="BufferTrajectory+bufferize"></a>
 
@@ -60,4 +63,20 @@ The value contained at `addIndex` is replaced when adding new points.
 | --- | --- | --- |
 | pair | <code>PointPair</code> | position point pair |
 | [dt] | <code>number</code> | time step elapsed between last position |
+
+<a name="BufferTrajectory.discrete"></a>
+
+### BufferTrajectory.discrete(positions, dt, [origin]) ⇒ <code>Trajectory</code>
+**Kind**: static method of [<code>BufferTrajectory</code>](#BufferTrajectory)  
+**Returns**: <code>Trajectory</code> - new instance of trajectory  
+**Brief**: trajectory from array of position vectors or point pairs  
+**Details**: If `positions` is given as `Array` of `Vector3` then the observer is considered as immobile.
+If `position` is given as `Array` of `PointPair`, then the observer is mobile and you don't have to specify
+the parameter `origin`.  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| positions | <code>Array</code> |  | successive positions of the mobile |
+| dt | <code>Array</code> \| <code>number</code> | <code>1</code> | time step between each position |
+| [origin] | <code>Vector3</code> |  | observer's position |
 
