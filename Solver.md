@@ -3,17 +3,17 @@
 ## Solver
 **Kind**: global class  
 **Brief**: second order differential equations solver  
-**Details**: `Solver` class allows to solve equations with the form  **d2u/dt2 = f(u, t)**.
+**Details**: `Solver` class allows to solve equations with the form  **d2u/dt2 = f(u, v, t)**.
 
 We introduce the following definition :
 - **u** is the _unknown vector_ function
-- **v = du/dt** is the _derivative_ of **u**
+- **v = du/dt0** is the _derivative_ of **u**
 - **d2u/dt2** denotes the _second order derivative_ of **u**
 - **f(u, t)** is a _smooth function_ depending only on coordinates of **u** and time **t**
 
 Only explicit Euler's method is available for the moment.
 
-Construct a solver by giving a solving step **dt** as `number `and a function **f** as `function`.
+Construct a solver by giving a solving step **dt0** as `number `and a function **f** as `function`.
 
 #### Features
 
@@ -26,12 +26,13 @@ Construct a solver by giving a solving step **dt** as `number `and a function **
 | Name | Type | Description |
 | --- | --- | --- |
 | **f** | <code>function</code> | function as Javascript function that takes as parameter a `Vector3` and returns a `Vector3`. |
-| dt | <code>number</code> | current step between solution samples |
+| dt1 | <code>number</code> | current step between solution samples |
+| dt0 | <code>number</code> | previous step between solution samples |
 | method | <code>Solver.methods</code> | current step between solution samples |
 
 
 * [Solver](#Solver)
-    * [.step(cur, prev, t, [dt], [method])](#Solver+step) ⇒ <code>Vector3</code>
+    * [.step(u1, u0, t, [dt], [method])](#Solver+step) ⇒ <code>Vector3</code>
     * [.buffer(trajectory, [dt], [origin], [method])](#Solver+buffer) ⇒ <code>BufferTrajectory</code>
     * [.initialTransform(u0, v0, [dt])](#Solver+initialTransform) ⇒ <code>Vector3</code>
     * [.solve(u0, v0, count, dt, [method])](#Solver+solve) ⇒ <code>Array</code>
@@ -41,18 +42,18 @@ Construct a solver by giving a solving step **dt** as `number `and a function **
 
 <a name="Solver+step"></a>
 
-### solver.step(cur, prev, t, [dt], [method]) ⇒ <code>Vector3</code>
+### solver.step(u1, u0, t, [dt], [method]) ⇒ <code>Vector3</code>
 **Kind**: instance method of [<code>Solver</code>](#Solver)  
 **Returns**: <code>Vector3</code> - value of next solution from ODE  
 **Brief**: compute one solution step  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| cur | <code>Vector3</code> | current value of unknown vector |
-| prev | <code>Vector3</code> | previous value of unknown vector |
+| u1 | <code>Vector3</code> | current value of unknown vector |
+| u0 | <code>Vector3</code> | previous value of unknown vector |
 | t | <code>number</code> | duration since initial instant |
 | [dt] | <code>number</code> | time step for this iteration |
-| [method] | <code>Solver.methods</code> | method to use for this step |
+| [method] | <code>string</code> | method to use for this step |
 
 <a name="Solver+buffer"></a>
 
@@ -70,7 +71,7 @@ if no observer's position is specified then the last one in trajectory is taken.
 | trajectory | <code>BufferTrajectory</code> | buffer to store the computed iteration |
 | [dt] | <code>number</code> | time step for this iteration |
 | [origin] | <code>Vector3</code> | origin to set for the solution |
-| [method] | <code>Solver.methods</code> | method to use for this step |
+| [method] | <code>string</code> | method to use for this step |
 
 <a name="Solver+initialTransform"></a>
 
@@ -79,7 +80,7 @@ if no observer's position is specified then the last one in trajectory is taken.
 **Returns**: <code>Vector3</code> - solution right after initial instant  
 **Brief**: transform speed and position initial conditions  
 **Details**: Transforms the **u0**, **v0** initial condition into a **u0**, **u1** initial condition.
-`this.dt` is modified after the operation.  
+`this.dt0` is modified after the operation.  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -93,7 +94,7 @@ if no observer's position is specified then the last one in trajectory is taken.
 **Kind**: instance method of [<code>Solver</code>](#Solver)  
 **Returns**: <code>Array</code> - array containing successive solutions of ODE as `Vector3`  
 **Brief**: solve ODE with by giving number of iterations  
-**Details**: `dt` array must be of size `count - 1`.  
+**Details**: `dt0` array must be of size `count - 1`.  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -101,7 +102,7 @@ if no observer's position is specified then the last one in trajectory is taken.
 | v0 | <code>Vector3</code> | initial derivative of unknown |
 | count | <code>number</code> | number of steps to solve |
 | dt | <code>Array</code> \| <code>number</code> | time steps between each iteration |
-| [method] | <code>Solver.methods</code> | solving method to use |
+| [method] | <code>string</code> | solving method to use |
 
 <a name="Solver+solveMax"></a>
 
@@ -116,7 +117,7 @@ if no observer's position is specified then the last one in trajectory is taken.
 | v0 | <code>Vector3</code> | initial derivative of unknown |
 | tmax | <code>number</code> | total solving duration |
 | [dt] | <code>number</code> | constant time step iterations |
-| [method] | <code>Solver.methods</code> | solving method to use |
+| [method] | <code>string</code> | solving method to use |
 
 <a name="Solver+trajectory"></a>
 
@@ -133,7 +134,7 @@ if no observer's position is specified then the last one in trajectory is taken.
 | count | <code>number</code> | number of steps to solve |
 | dt | <code>Array</code> \| <code>number</code> | time steps between each iteration |
 | [origin] | <code>Vector3</code> | observer's position |
-| [method] | <code>Solver.methods</code> | solving method to use |
+| [method] | <code>string</code> | solving method to use |
 
 <a name="Solver+trajectoryMax"></a>
 
@@ -150,5 +151,5 @@ if no observer's position is specified then the last one in trajectory is taken.
 | tmax | <code>number</code> | total solving duration |
 | [dt] | <code>number</code> | constant time step iterations |
 | [origin] | <code>Vector3</code> | observer's position |
-| [method] | <code>Solver.methods</code> | solving method to use |
+| [method] | <code>string</code> | solving method to use |
 

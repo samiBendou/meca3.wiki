@@ -36,7 +36,6 @@ Will we use the notion of _curvilinear abscissa_ defined as real number `s` whic
     * _instance_
         * [.at(s)](#Trajectory+at) ⇒ <code>PointPair</code>
         * [.t(s)](#Trajectory+t) ⇒ <code>number</code>
-        * [.step(s)](#Trajectory+step) ⇒ <code>number</code>
         * [.get(i)](#Trajectory+get) ⇒ <code>PointPair</code>
         * [.duration([i])](#Trajectory+duration) ⇒ <code>number</code>
         * [.add(pair, [dt])](#Trajectory+add) ⇒ [<code>Trajectory</code>](#Trajectory)
@@ -63,17 +62,6 @@ Will we use the notion of _curvilinear abscissa_ defined as real number `s` whic
 **Returns**: <code>number</code> - value of duration at curvilinear abscissa  
 **Brief**: duration at curvilinear abscissa  
 **Details**: Time elapsed since the beginning of the movement.  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| s | <code>number</code> | curvilinear abscissa |
-
-<a name="Trajectory+step"></a>
-
-### trajectory.step(s) ⇒ <code>number</code>
-**Kind**: instance method of [<code>Trajectory</code>](#Trajectory)  
-**Returns**: <code>number</code> - value of the time step  
-**Brief**: time step at curvilinear abscissa  
 
 | Param | Type | Description |
 | --- | --- | --- |
