@@ -42,6 +42,7 @@ eg. ` new Matrix3(1, 2, 3)` fills the first row `x` with `{x = 1, y = 2, z = 3}`
         * [.prod(m)](#Matrix3+prod) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.map(u)](#Matrix3+map) ⇒ <code>Vector3</code>
         * [.inv()](#Matrix3+inv) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.pow(exp)](#Matrix3+pow) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.to2D()](#Matrix3+to2D) ⇒ <code>Array</code>
         * [.to1D()](#Matrix3+to1D) ⇒ <code>Array</code>
     * _static_
@@ -128,6 +129,17 @@ eg. ` new Matrix3(1, 2, 3)` fills the first row `x` with `{x = 1, y = 2, z = 3}`
 **Returns**: [<code>Matrix3</code>](#Matrix3) - reference to this  
 **Brief**: inverse of a matrix  
 **Details**: returns a `NaN` matrix when the determinant is zero.  
+<a name="Matrix3+pow"></a>
+
+### matrix3.pow(exp) ⇒ [<code>Matrix3</code>](#Matrix3)
+**Kind**: instance method of [<code>Matrix3</code>](#Matrix3)  
+**Returns**: [<code>Matrix3</code>](#Matrix3) - reference to this  
+**Brief**: exponentiation of a matrix  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| exp | <code>number</code> | integer exponent |
+
 <a name="Matrix3+to2D"></a>
 
 ### matrix3.to2D() ⇒ <code>Array</code>

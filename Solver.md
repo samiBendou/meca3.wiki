@@ -34,7 +34,7 @@ Construct a solver by giving a solving step **dt0** as `number `and a function *
 * [Solver](#Solver)
     * [.step(u1, u0, t, [dt], [method])](#Solver+step) ⇒ <code>Vector3</code>
     * [.buffer(trajectory, [dt], [origin], [method])](#Solver+buffer) ⇒ <code>BufferTrajectory</code>
-    * [.initialTransform(u0, v0, [dt])](#Solver+initialTransform) ⇒ <code>Vector3</code>
+    * [.initialTransform(u0, v0, [dt0])](#Solver+initialTransform) ⇒ <code>Vector3</code>
     * [.solve(u0, v0, count, dt, [method])](#Solver+solve) ⇒ <code>Array</code>
     * [.solveMax(u0, v0, tmax, [dt], [method])](#Solver+solveMax) ⇒ <code>Array</code>
     * [.trajectory(u0, v0, count, dt, [origin], [method])](#Solver+trajectory) ⇒ <code>Trajectory</code>
@@ -75,7 +75,7 @@ if no observer's position is specified then the last one in trajectory is taken.
 
 <a name="Solver+initialTransform"></a>
 
-### solver.initialTransform(u0, v0, [dt]) ⇒ <code>Vector3</code>
+### solver.initialTransform(u0, v0, [dt0]) ⇒ <code>Vector3</code>
 **Kind**: instance method of [<code>Solver</code>](#Solver)  
 **Returns**: <code>Vector3</code> - solution right after initial instant  
 **Brief**: transform speed and position initial conditions  
@@ -86,7 +86,7 @@ if no observer's position is specified then the last one in trajectory is taken.
 | --- | --- | --- |
 | u0 | <code>Vector3</code> | initial unknown |
 | v0 | <code>Vector3</code> | initial derivative of unknown |
-| [dt] | <code>number</code> | initial time step |
+| [dt0] | <code>number</code> | initial time step |
 
 <a name="Solver+solve"></a>
 
@@ -111,13 +111,13 @@ if no observer's position is specified then the last one in trajectory is taken.
 **Returns**: <code>Array</code> - array containing successive solutions of ODE as `Vector3`  
 **Brief**: solve ODE by giving duration  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| u0 | <code>Vector3</code> | initial unknown |
-| v0 | <code>Vector3</code> | initial derivative of unknown |
-| tmax | <code>number</code> | total solving duration |
-| [dt] | <code>number</code> | constant time step iterations |
-| [method] | <code>string</code> | solving method to use |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| u0 | <code>Vector3</code> |  | initial unknown |
+| v0 | <code>Vector3</code> |  | initial derivative of unknown |
+| tmax | <code>number</code> |  | total solving duration |
+| [dt] | <code>number</code> | <code>1</code> | constant time step iterations |
+| [method] | <code>string</code> |  | solving method to use |
 
 <a name="Solver+trajectory"></a>
 
@@ -144,12 +144,12 @@ if no observer's position is specified then the last one in trajectory is taken.
 **Brief**: solve ODE with by giving duration  
 **Details**: The observer is considered as immobile.  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| u0 | <code>Vector3</code> | initial position of mobile |
-| v0 | <code>Vector3</code> | initial speed of mobile |
-| tmax | <code>number</code> | total solving duration |
-| [dt] | <code>number</code> | constant time step iterations |
-| [origin] | <code>Vector3</code> | observer's position |
-| [method] | <code>string</code> | solving method to use |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| u0 | <code>Vector3</code> |  | initial position of mobile |
+| v0 | <code>Vector3</code> |  | initial speed of mobile |
+| tmax | <code>number</code> |  | total solving duration |
+| [dt] | <code>number</code> | <code>1</code> | constant time step iterations |
+| [origin] | <code>Vector3</code> |  | observer's position |
+| [method] | <code>string</code> |  | solving method to use |
 
