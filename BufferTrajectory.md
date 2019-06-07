@@ -2,14 +2,14 @@
 
 ## BufferTrajectory
 **Kind**: global class  
-**Brief**: fixed size trajectory  
+**Brief**: fixed _size trajectory  
 **Details**: `BufferTrajectory` class inherit from `Trajectory` class.
 
 Construct a `BufferTrajectory` by giving the _size_ of the buffer and a base `Trajectory` object.
 
 #### Features
 
-- **Fixed size** array to represent trajectory
+- **Fixed _size** array to represent trajectory
 
 - **Insertion by replacement** when buffer is full
 
@@ -37,10 +37,10 @@ Construct a `BufferTrajectory` by giving the _size_ of the buffer and a base `Tr
 **Returns**: [<code>BufferTrajectory</code>](#BufferTrajectory) - reference to `this`  
 **Brief**: initialize a buffer trajectory with a `Trajectory  
 **Details**: This method behaves as follows :
-- If buffer's size is greater then trajectory size, then the whole
+- If buffer's _size is greater then trajectory _size, then the whole
 trajectory is added at the beginning of the buffer and the rest is filled with zeros.
 
-- If buffer's size is smaller then trajectory size, then the trajectory is
+- If buffer's _size is smaller then trajectory _size, then the trajectory is
 truncated and only the last elements of the trajectory are added.  
 
 | Param | Type | Description |
@@ -55,7 +55,7 @@ truncated and only the last elements of the trajectory are added.
 **Brief**: add a new point pair to the trajectory  
 **Details**: `addIndex` is incremented each time a point is added.
 
-When `addIndex` is greater than the size of the buffer, it is set to zero.
+When `addIndex` is greater than the _size of the buffer, it is set to zero.
 
 The value contained at `addIndex` is replaced when adding new points.  
 

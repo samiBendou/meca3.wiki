@@ -354,7 +354,7 @@ Note that this vector also correspond to the prograde vector of cylindrical basi
 **Returns**: <code>Array</code> - array of `Vector` representing the value of the derivative  
 **Brief**: derivative of an array of vector with given steps  
 **Details**: Representing discrete derivative of the array of Vector3.
-If the original array is of size `N`, than the derivative is of size `N - 1`.
+If the original array is of _size `N`, than the derivative is of _size `N - 1`.
 
 The derivative is approximated according using the given steps between
 each value and using lower bound approximation.  

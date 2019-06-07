@@ -94,7 +94,7 @@ if no observer's position is specified then the last one in trajectory is taken.
 **Kind**: instance method of [<code>Solver</code>](#Solver)  
 **Returns**: <code>Array</code> - array containing successive solutions of ODE as `Vector3`  
 **Brief**: solve ODE with by giving number of iterations  
-**Details**: `dt0` array must be of size `count - 1`.  
+**Details**: `dt0` array must be of _size `count - 1`.  
 
 | Param | Type | Description |
 | --- | --- | --- |
