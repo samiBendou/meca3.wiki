@@ -50,10 +50,25 @@ Construct a material point by giving a mass and optionally a trajectory
 
 * [Point](#Point)
     * _instance_
+        * [.init([u0], [v0], [dt0], [field])](#Point+init) ⇒ [<code>Point</code>](#Point)
         * [.update([dt], [origin], [method])](#Point+update) ⇒ [<code>Point</code>](#Point)
         * [.reframe(p)](#Point+reframe) ⇒ [<code>Point</code>](#Point)
     * _static_
         * [.zeros([mass], [frame], [size])](#Point.zeros) ⇒ [<code>Point</code>](#Point)
+
+<a name="Point+init"></a>
+
+### point.init([u0], [v0], [dt0], [field]) ⇒ [<code>Point</code>](#Point)
+**Kind**: instance method of [<code>Point</code>](#Point)  
+**Returns**: [<code>Point</code>](#Point) - reference to this  
+**Brief**: initialize the point with position and speed  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [u0] | <code>Vector3</code> | initial position |
+| [v0] | <code>Vector3</code> | initial speed |
+| [dt0] | <code>number</code> | initial time step |
+| [field] | <code>function</code> | field used with the solver |
 
 <a name="Point+update"></a>
 
