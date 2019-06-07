@@ -48,6 +48,8 @@ eg. ` new Matrix3(1, 2, 3)` fills the first row `x` with `{x = 1, y = 2, z = 3}`
     * _static_
         * [.eye](#Matrix3.eye) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.scal(s)](#Matrix3.scal) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.diag()](#Matrix3.diag) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.symetric()](#Matrix3.symetric) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.e(i, j)](#Matrix3.e) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.prod(matrices)](#Matrix3.prod) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.rotX(theta)](#Matrix3.rotX) ⇒ [<code>Matrix3</code>](#Matrix3)
@@ -171,6 +173,20 @@ eg. ` new Matrix3(1, 2, 3)` fills the first row `x` with `{x = 1, y = 2, z = 3}`
 | --- | --- | --- |
 | s | <code>number</code> | scalar value |
 
+<a name="Matrix3.diag"></a>
+
+### Matrix3.diag() ⇒ [<code>Matrix3</code>](#Matrix3)
+**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
+**Returns**: [<code>Matrix3</code>](#Matrix3) - value of diagonal matrix  
+**Brief**: diagonal matrix  
+<a name="Matrix3.symetric"></a>
+
+### Matrix3.symetric() ⇒ [<code>Matrix3</code>](#Matrix3)
+**Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
+**Returns**: [<code>Matrix3</code>](#Matrix3) - value of diagonal matrix  
+**Brief**: symmetric matrix  
+**Details**: Fill the matrix by giving diagonal values. Use this method to generate a tri-diagonal matrix
+by forgiving the parameter `xz`.  
 <a name="Matrix3.e"></a>
 
 ### Matrix3.e(i, j) ⇒ [<code>Matrix3</code>](#Matrix3)
