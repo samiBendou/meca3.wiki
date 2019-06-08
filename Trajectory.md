@@ -29,7 +29,8 @@ Will we use the notion of _curvilinear abscissa_ defined as real number `s` whic
 | nexto | <code>PointPair</code> | position of the mobile next to last |
 | length | <code>number</code> | total length of the trajectory |
 | origins | <code>Array</code> | array of `Vector3` containing all the successive observer positions |
-| absolute | <code>Array</code> | array of `Vector3` containing all the successive mobile positions |
+| absolute | <code>Array</code> | array of `Vector3` containing all the successive mobile absolute positions |
+| relative | <code>Array</code> | array of `Vector3` containing all the successive mobile relative positions |
 
 
 * [Trajectory](#Trajectory)
@@ -43,6 +44,11 @@ Will we use the notion of _curvilinear abscissa_ defined as real number `s` whic
     * _static_
         * [.zeros(u, size, dt)](#Trajectory.zeros) ⇒ [<code>Trajectory</code>](#Trajectory)
         * [.discrete(vectors, dt, origin)](#Trajectory.discrete) ⇒ [<code>Trajectory</code>](#Trajectory)
+        * [.linear(count, [dt], v, origin)](#Trajectory.linear) ⇒ [<code>Trajectory</code>](#Trajectory)
+        * [.rotational([dt], cos, sin, axis, origin)](#Trajectory.rotational) ⇒ [<code>Trajectory</code>](#Trajectory)
+        * [.elliptic([dt], a, b, axis, origin)](#Trajectory.elliptic) ⇒ [<code>Trajectory</code>](#Trajectory)
+        * [.circular([dt], radius, axis, origin)](#Trajectory.circular) ⇒ [<code>Trajectory</code>](#Trajectory)
+        * [.hyperbolic([dt], a, b, axis, origin)](#Trajectory.hyperbolic) ⇒ [<code>Trajectory</code>](#Trajectory)
 
 <a name="Trajectory+at"></a>
 
@@ -134,7 +140,91 @@ Will we use the notion of _curvilinear abscissa_ defined as real number `s` whic
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| vectors | <code>Array</code> |  | successive positions of the mobile as `Vector3` |
+| vectors | <code>Array</code> |  | successive absolute positions of the mobile as `Vector3` |
 | dt | <code>Array</code> \| <code>number</code> | <code>1</code> | time step between each position |
 | origin | <code>Vector3</code> |  | observer's position |
+
+<a name="Trajectory.linear"></a>
+
+### Trajectory.linear(count, [dt], v, origin) ⇒ [<code>Trajectory</code>](#Trajectory)
+**Kind**: static method of [<code>Trajectory</code>](#Trajectory)  
+**Returns**: [<code>Trajectory</code>](#Trajectory) - value of linear trajectory  
+**Brief**: linear trajectory  
+**Details**: Computes a linear trajectory starting from the given `origin` with director coefficient `v`.
+The observer is considered as immobile  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| count | <code>Number</code> |  | number of samples |
+| [dt] | <code>number</code> | <code>1</code> | sampling step |
+| v | <code>Vector3</code> |  | director coefficient |
+| origin | <code>Vector3</code> |  | observer's position |
+
+<a name="Trajectory.rotational"></a>
+
+### Trajectory.rotational([dt], cos, sin, axis, origin) ⇒ [<code>Trajectory</code>](#Trajectory)
+**Kind**: static method of [<code>Trajectory</code>](#Trajectory)  
+**Returns**: [<code>Trajectory</code>](#Trajectory) - value of circular trajectory  
+**Brief**: trajectory with given polar metric  
+**Details**: The polar metric is set by giving `cos` and `sin` function. An appropriated rotation `Matrix3` is
+then created.
+
+The trajectory is computed by performing successive infinitesimal rotations of a unit vector around the given `axis`.
+Then the positions are scaled and translate so the norm of the unit vector is multiplied by `a` and the trajectory
+has the right origin..  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| [dt] | <code>number</code> | <code>1</code> | sampling step |
+| cos | <code>function</code> |  | `x` polar metric of the rotation |
+| sin | <code>function</code> |  | `y` polar metric of the rotation |
+| axis | <code>Vector3</code> |  | axis of rotation |
+| origin | <code>Vector3</code> |  | origin of the circle |
+
+<a name="Trajectory.elliptic"></a>
+
+### Trajectory.elliptic([dt], a, b, axis, origin) ⇒ [<code>Trajectory</code>](#Trajectory)
+**Kind**: static method of [<code>Trajectory</code>](#Trajectory)  
+**Returns**: [<code>Trajectory</code>](#Trajectory) - value of circular trajectory  
+**Brief**: elliptic trajectory  
+**Details**: The observer is considered as immobile  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| [dt] | <code>number</code> | <code>1</code> | sampling step |
+| a | <code>number</code> | <code>1</code> | major axis |
+| b | <code>number</code> | <code>1</code> | minor axis |
+| axis | <code>Vector3</code> |  | axis of rotation |
+| origin | <code>Vector3</code> |  | origin of the circle |
+
+<a name="Trajectory.circular"></a>
+
+### Trajectory.circular([dt], radius, axis, origin) ⇒ [<code>Trajectory</code>](#Trajectory)
+**Kind**: static method of [<code>Trajectory</code>](#Trajectory)  
+**Returns**: [<code>Trajectory</code>](#Trajectory) - value of circular trajectory  
+**Brief**: circular trajectory  
+**Details**: The observer is considered as immobile  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| [dt] | <code>number</code> | <code>1</code> | sampling step |
+| radius | <code>number</code> | <code>1</code> | radius of the circle |
+| axis | <code>Vector3</code> |  | axis of rotation |
+| origin | <code>Vector3</code> |  | origin of the circle |
+
+<a name="Trajectory.hyperbolic"></a>
+
+### Trajectory.hyperbolic([dt], a, b, axis, origin) ⇒ [<code>Trajectory</code>](#Trajectory)
+**Kind**: static method of [<code>Trajectory</code>](#Trajectory)  
+**Returns**: [<code>Trajectory</code>](#Trajectory) - value of circular trajectory  
+**Brief**: hyperbolic trajectory  
+**Details**: The observer is considered as immobile  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| [dt] | <code>number</code> | <code>1</code> | sampling step |
+| a | <code>number</code> | <code>1</code> | major axis |
+| b | <code>number</code> | <code>1</code> | minor axis |
+| axis | <code>Vector3</code> |  | axis of rotation |
+| origin | <code>Vector3</code> |  | origin of the circle |
 

@@ -49,13 +49,13 @@ eg. ` new Matrix3(1, 2, 3)` fills the first row `x` with `{x = 1, y = 2, z = 3}`
         * [.eye](#Matrix3.eye) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.scal(s)](#Matrix3.scal) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.diag()](#Matrix3.diag) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.symetric()](#Matrix3.symetric) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.sym()](#Matrix3.sym) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.e(i, j)](#Matrix3.e) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.prod(matrices)](#Matrix3.prod) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.rotX(theta)](#Matrix3.rotX) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.rotY(theta)](#Matrix3.rotY) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.rotZ(theta)](#Matrix3.rotZ) ⇒ [<code>Matrix3</code>](#Matrix3)
-        * [.makeRot()](#Matrix3.makeRot) ⇒ <code>function</code>
+        * [.rotX(cos, sin, theta)](#Matrix3.rotX) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.rotY(cos, sin, theta)](#Matrix3.rotY) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.rotZ(cos, sin, theta)](#Matrix3.rotZ) ⇒ [<code>Matrix3</code>](#Matrix3)
+        * [.makeRot(u, cos, sin)](#Matrix3.makeRot) ⇒ <code>function</code>
         * [.makeAffine(m, v)](#Matrix3.makeAffine) ⇒ <code>function</code>
         * [.tens(u, [v])](#Matrix3.tens) ⇒ [<code>Matrix3</code>](#Matrix3)
         * [.from2D(arr)](#Matrix3.from2D) ⇒ [<code>Matrix3</code>](#Matrix3)
@@ -179,12 +179,12 @@ eg. ` new Matrix3(1, 2, 3)` fills the first row `x` with `{x = 1, y = 2, z = 3}`
 **Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
 **Returns**: [<code>Matrix3</code>](#Matrix3) - value of diagonal matrix  
 **Brief**: diagonal matrix  
-<a name="Matrix3.symetric"></a>
+<a name="Matrix3.sym"></a>
 
-### Matrix3.symetric() ⇒ [<code>Matrix3</code>](#Matrix3)
+### Matrix3.sym() ⇒ [<code>Matrix3</code>](#Matrix3)
 **Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
 **Returns**: [<code>Matrix3</code>](#Matrix3) - value of diagonal matrix  
-**Brief**: symmetric matrix  
+**Brief**: sym matrix  
 **Details**: Fill the matrix by giving diagonal values. Use this method to generate a tri-diagonal matrix
 by forgiving the parameter `xz`.  
 <a name="Matrix3.e"></a>
@@ -214,7 +214,7 @@ by forgiving the parameter `xz`.
 
 <a name="Matrix3.rotX"></a>
 
-### Matrix3.rotX(theta) ⇒ [<code>Matrix3</code>](#Matrix3)
+### Matrix3.rotX(cos, sin, theta) ⇒ [<code>Matrix3</code>](#Matrix3)
 **Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
 **Returns**: [<code>Matrix3</code>](#Matrix3) - value of rotation matrix for specified angle  
 **Brief**: rotation matrix of axis (`0`, `ex`)  
@@ -222,11 +222,13 @@ by forgiving the parameter `xz`.
 
 | Param | Type | Description |
 | --- | --- | --- |
+| cos | <code>function</code> | `x` metric of the rotation |
+| sin | <code>function</code> | `y` metric of the rotation |
 | theta | <code>number</code> | angle of rotation |
 
 <a name="Matrix3.rotY"></a>
 
-### Matrix3.rotY(theta) ⇒ [<code>Matrix3</code>](#Matrix3)
+### Matrix3.rotY(cos, sin, theta) ⇒ [<code>Matrix3</code>](#Matrix3)
 **Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
 **Returns**: [<code>Matrix3</code>](#Matrix3) - value of rotation matrix for specified angle  
 **Brief**: rotation matrix of axis (`0`, `ey`)  
@@ -234,11 +236,13 @@ by forgiving the parameter `xz`.
 
 | Param | Type | Description |
 | --- | --- | --- |
+| cos | <code>function</code> | `x` metric of the rotation |
+| sin | <code>function</code> | `y` metric of the rotation |
 | theta | <code>number</code> | angle of rotation |
 
 <a name="Matrix3.rotZ"></a>
 
-### Matrix3.rotZ(theta) ⇒ [<code>Matrix3</code>](#Matrix3)
+### Matrix3.rotZ(cos, sin, theta) ⇒ [<code>Matrix3</code>](#Matrix3)
 **Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
 **Returns**: [<code>Matrix3</code>](#Matrix3) - value of rotation matrix for specified angle  
 **Brief**: rotation matrix of axis (`0`, `ez`)  
@@ -246,15 +250,26 @@ by forgiving the parameter `xz`.
 
 | Param | Type | Description |
 | --- | --- | --- |
+| cos | <code>function</code> | `x` metric of the rotation |
+| sin | <code>function</code> | `y` metric of the rotation |
 | theta | <code>number</code> | angle of rotation |
 
 <a name="Matrix3.makeRot"></a>
 
-### Matrix3.makeRot() ⇒ <code>function</code>
+### Matrix3.makeRot(u, cos, sin) ⇒ <code>function</code>
 **Kind**: static method of [<code>Matrix3</code>](#Matrix3)  
 **Returns**: <code>function</code> - function that generates rotation `Matrix3` for given angle  
 **Brief**: rotation matrix with around axis  
-**Details**: Anticlockwise rotation.  
+**Details**: Anticlockwise rotation.
+- Use `a * cosh` as `cos` and `b * sinh` as `sin` to perform a hyperbolic rotation.
+- Use `a * cos` as `cos` and `b * sin` as `sin` to perform a rotation around an ellipse  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| u | <code>Vector3</code> | axis of rotation |
+| cos | <code>function</code> | `x` polar metric of the rotation |
+| sin | <code>function</code> | `y` polar metric of the rotation |
+
 <a name="Matrix3.makeAffine"></a>
 
 ### Matrix3.makeAffine(m, v) ⇒ <code>function</code>
