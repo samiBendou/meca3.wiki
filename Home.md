@@ -12,6 +12,8 @@ meca3 is a mechanics framework. It **represents 3D** euclidean space and allows 
 - Solve **second order ODE**
 - **Manipulate trajectory** of mobile 
 - **Generate trajectory** from ODE solver
+- Move points according to a **dynamic equation**
+- Move points according to a **dependent dynamic** 
 
 
 ### Install
