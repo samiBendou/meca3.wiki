@@ -58,6 +58,8 @@ Some methods perform operations between object and return an object of the same 
 Theses methods store the result in `this` and return a reference to `this`. 
 You have manage copy manually in order to avoid to modify your instances intentionally.
 
+In order to do this, each method that return the result of an operation can be suffixed with `c` eg. `add` becomes `addc`. `addc(v)` is equivalent to `copy().add(v)`.
+
 ### Function property
 
 The framework uses a lot of properties that are not stored in memory but that can be get and set as regular properties.
