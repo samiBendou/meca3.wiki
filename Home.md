@@ -1,7 +1,5 @@
 ## Welcome to meca3's wiki ! :smile:
 
-meca3 is a module designed to perform _point's mechanics_ in 3D. It makes you save time when dealing with _linear algebra_, _geometry_ and _differential equations_.
-
 ### Main features
 
 meca3 is a mechanics framework. It **represents 3D** euclidean space and allows :
