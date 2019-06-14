@@ -18,9 +18,7 @@ In all the code and documentation assume that :
 The package has an object oriented structure that is detailed in this [UML class diagram](https://www.lucidchart.com/documents/view/fc7489c5-a25e-426f-a0d8-7b27be15a3a5)
 
 **Notes** 
-- This diagram represents **only the main features** of the package.
-- Red relationships means that a strong reference is used.
-- Properties suffixed by `()` are Javascript **method property**
+- This diagram represents **only the main features** of the package
 - The classes in grey have not been yet implemented
 
 ### Object oriented syntax
@@ -30,7 +28,7 @@ static methods as _generators_ of instances.
 
 **Example**
 ```js
-    let u = Vector3.ex; // Creates a new Vector3 : (1 0 0)
+    let u = Vector3.ex, v = Vector3.ey; // Creates a new Vector3 : (1 0 0)
     console.log(u.toString()); // prints (1 0 0)
 ```
 
@@ -43,7 +41,7 @@ Each class provides a `.copy()` instance method that returns a `new` instance of
 Each class provides a method named `.isEqual()` that compares two objects of the same class and return `true` when the two objects are equal in a _mathematical meaning_.
 
 #### string interface
-The method `.toString()` returns a short string representing the object. The output is _more concise_ than the output when directly printing the object.
+The method `.toString()` returns a short string representing the object. The output is _more concise_ then the output when directly printing the object.
 
 ### Operations chaining
 
@@ -69,8 +67,7 @@ The framework uses a lot of properties that are not stored in memory but that ca
 u = new Vector3.ex; // v = (1 0 0)
 u.r = 2; // u = (2 0 0)
 ```
-
-Theses properties are documented in as regular property. If nothing is specified, the property can be set and get.
+Theses properties are documented in as regular property. They are built using operators `get` and `set`.
 
 # 3D space representation
 
