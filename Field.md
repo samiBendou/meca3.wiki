@@ -5,15 +5,15 @@
 **Brief**: trajectory of a mobile  
 **Details**: `Field` class represent a _system_ of material points attracted in a _field_.
 
-Set `withMass` to `true property to simulate 2nd Newton law dynamic.
-
 Construct a field by giving an array of points.
+
+Set `withMass` to `true property to simulate 2nd Newton law dynamic when constructing the field.
 
 #### Features
 
-- Move all the points with dependant dynamic by giving a solver
+- Move all the points with **dependent dynamic** by giving a unique solver
 
-- Represent all the points in the same frame  
+- Represent **all the points in the same frame**  
 **Author**: samiBendou  
 **Properties**
 
@@ -23,7 +23,6 @@ Construct a field by giving an array of points.
 | solver | <code>Solver</code> | solver used to represent the field |
 | frame | <code>Point</code> | point used as frame of other points |
 | bcenter | <code>Point</code> | barycenter of the points |
-| withMass | <code>boolean</code> | `true` if the solver field value is divided by the mass of the point |
 
 
 * [Field](#Field)

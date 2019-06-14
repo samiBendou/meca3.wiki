@@ -2,8 +2,9 @@
 
 ## VSpace
 **Kind**: global class  
-**Brief**: operations in vector space  
-**Details**: This static class represents operations provided on a vector and matrix array  
+**Brief**: operations in _vector space_  
+**Details**: This static class represents operations provided on a vector and matrix array such as **addition** and
+**linear combination**  
 **Author**: samiBendou  
 
 * [VSpace](#VSpace)
@@ -19,7 +20,7 @@
 
 | Param | Type | Description |
 | --- | --- | --- |
-| vectors | <code>Array</code> | array of vectors |
+| vectors | <code>Array</code> | array of `Vector3` or `Matrix3` |
 
 <a name="VSpace.comb"></a>
 
@@ -31,5 +32,5 @@
 | Param | Type | Description |
 | --- | --- | --- |
 | scalars | <code>Array</code> | array of numbers |
-| vectors | <code>Array</code> | array of vectors |
+| vectors | <code>Array</code> | array of `Vector3` or `Matrix3` |
 
