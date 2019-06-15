@@ -46,4 +46,4 @@ Each class of the module is documented here. The main features only are document
 
 Take a look at the [getting started](https://github.com/samiBendou/meca3/wiki/Getting-Started/) page if you want a brief introduce to the module features.
 
-When it's said that features are _extended_ from another class that means that theses features behaves the same as in the initial class (eg. method inheritance). Thus theses are not  necessarily documented.
+Two complete examples of integration with three.js can be found [here](https://samibendou.github.io/meca3-example-oscillator/) and [here](https://samibendou.github.io/meca3-example-gravity/)
