@@ -41,9 +41,9 @@ Construct a material point by giving a mass and optionally a trajectory
 | vy | <code>number</code> | cartesian speed |
 | vz | <code>number</code> | cartesian speed |
 | vr | <code>number</code> | spherical speed |
-| vrxy | <code>number</code> | cylindrical speed |
-| vtheta | <code>number</code> | cylindrical and spherical speed |
-| vphi | <code>number</code> | spherical speed |
+| vrxy | <code>number</code> | cylindrical speed, equals to **drxy/dt** |
+| vtheta | <code>number</code> | cylindrical and spherical speed, equals to **dtheta/dt** |
+| vphi | <code>number</code> | spherical speed, equals to **dphi/dt** |
 
 
 * [Point](#Point)

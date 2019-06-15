@@ -32,7 +32,7 @@ Construct a solver by giving a solving step **dt0** as `number `and a function *
 
 
 * [Solver](#Solver)
-    * [.step(u1, u0, t, [dt], [method])](#Solver+step) ⇒ <code>Vector3</code>
+    * [.step(u1, u0, [t], [dt], [method])](#Solver+step) ⇒ <code>Vector3</code>
     * [.buffer(trajectory, [dt], [origin], [method])](#Solver+buffer) ⇒ <code>BufferTrajectory</code>
     * [.initialTransform(u0, v0, [dt0])](#Solver+initialTransform) ⇒ <code>Vector3</code>
     * [.solve(u0, v0, count, dt, [method])](#Solver+solve) ⇒ <code>Array</code>
@@ -42,18 +42,18 @@ Construct a solver by giving a solving step **dt0** as `number `and a function *
 
 <a name="Solver+step"></a>
 
-### solver.step(u1, u0, t, [dt], [method]) ⇒ <code>Vector3</code>
+### solver.step(u1, u0, [t], [dt], [method]) ⇒ <code>Vector3</code>
 **Kind**: instance method of [<code>Solver</code>](#Solver)  
 **Returns**: <code>Vector3</code> - value of next solution from ODE  
 **Brief**: compute one solution step  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| u1 | <code>Vector3</code> | current value of unknown vector |
-| u0 | <code>Vector3</code> | previous value of unknown vector |
-| t | <code>number</code> | duration since initial instant |
-| [dt] | <code>number</code> | time step for this iteration |
-| [method] | <code>string</code> | method to use for this step |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| u1 | <code>Vector3</code> |  | current value of unknown vector |
+| u0 | <code>Vector3</code> |  | previous value of unknown vector |
+| [t] | <code>number</code> | <code>0</code> | duration since initial instant |
+| [dt] | <code>number</code> |  | time step for this iteration |
+| [method] | <code>string</code> |  | method to use for this step |
 
 <a name="Solver+buffer"></a>
 
