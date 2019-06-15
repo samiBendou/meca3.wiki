@@ -46,4 +46,4 @@ Each class of the module is documented here. The main features only are document
 
 Take a look at the [getting started](https://github.com/samiBendou/meca3/wiki/Getting-Started/) page if you want a brief introduce to the module features.
 
-Two complete examples of integration with three.js can be found [here](https://samibendou.github.io/meca3-example-oscillator/) and [here](https://samibendou.github.io/meca3-example-gravity/)
+Two complete examples of integration with three.js can be found [here](https://github.com/samiBendou/meca3-example-oscillator/) and [here](https://github.com/samiBendou/meca3-example-gravity/)
